@@ -61,13 +61,14 @@ export function pastasCodex(home = homedir()): string[] {
   return com.length ? com : [resolve(home, '.codex')];
 }
 
-/** Contas do Codex: lista na config vence; senão a pasta-mãe de `sessoes_codex` (null = Codex desligado); senão descoberta. */
+/** Contas do Codex: lista na config vence; `codex_homes` ou `sessoes_codex` null = Codex desligado;
+ *  senão descoberta, mais a pasta-mãe de um `sessoes_codex` explícito que não esteja na lista. */
 function contasCodex(cred: Record<string, unknown>, home: string): string[] {
   const x = (p: unknown) => expandir(p, home);
   if (Array.isArray(cred.codex_homes)) return lista(cred.codex_homes).map((p) => x(p)).filter((p): p is string => !!p);
   if (cred.codex_homes === null || cred.codex_homes === false || cred.sessoes_codex === null) return [];
-  const s = x(cred.sessoes_codex);
-  return s ? [dirname(s)] : pastasCodex(home);
+  const achadas = pastasCodex(home), s = x(cred.sessoes_codex);
+  return s && !achadas.includes(dirname(s)) ? [...achadas, dirname(s)] : achadas;
 }
 
 /** Monta a config final a partir do JSON bruto (tolerante: chave errada é ignorada). */

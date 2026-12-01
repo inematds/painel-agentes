@@ -56,7 +56,7 @@ function sistemas(){var al=alertasAbertos();return Object.keys(NOMES).map(functi
   if(st==='ok'&&nome==='vagas'&&g&&g.dados&&(g.dados.classes||[]).some(function(c){return c.ocupadas}))st='rodando';
   return{nome:nome,estado:st,frase:fr}})}
 function esperando(){var it=(D.grupos.esperando&&D.grupos.esperando.ok&&D.grupos.esperando.dados.itens)||[],vistos={},out=[];
-  it.concat(D.alertas||[]).forEach(function(x){var k=idAlerta(x);if(vistos[k])return;vistos[k]=1;if(x.desde)DESDE[k]=x.desde;out.push({id:k,texto:x.texto,nivel:x.nivel||'info',tipo:x.tipo||'alerta',grupo:x.grupo})});
+  it.concat(D.alertas||[]).forEach(function(x){var k=idAlerta(x);if(vistos[k])return;vistos[k]=1;if(x.desde)DESDE[k]=x.desde;out.push({id:k,texto:x.texto,nivel:x.nivel||'info',tipo:x.tipo||'alerta',grupo:x.grupo,desde:x.desde})});
   var ordem={erro:0,aviso:1,info:2};out.sort(function(a,b){return(ordem[a.nivel]-ordem[b.nivel])});return out}
 function contagem(){var al=alertasAbertos(),er=al.filter(function(a){return a.nivel==='erro'}).length,pub=(D.grupos.publicacao&&D.grupos.publicacao.dados&&D.grupos.publicacao.dados.hoje)||0;
   var v=(D.grupos.vagas&&D.grupos.vagas.dados&&D.grupos.vagas.dados.classes)||[],oc=0;v.forEach(function(c){oc+=c.ocupadas||0});

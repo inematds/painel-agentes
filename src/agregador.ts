@@ -41,10 +41,11 @@ export function montarEsperando(g: GruposColetados, pendencias: { titulo: string
   return out;
 }
 
-/** Põe `desde` (início da ocorrência atual) em cada alerta e item. Leitura válida = grupo ok e sem fonte ausente. */
+/** Põe `desde` (início da ocorrência atual) em cada alerta e item. Leitura válida = grupo respondeu (ok). */
 export function carimbarOcorrencias(arq: string, grupos: Record<string, Grupo<unknown> | undefined>, alertas: AlertaPainel[], itens: ItemEsperando[], agora: number): void {
   const todos: { chave: string; grupo: string; desde?: number }[] = [...alertas, ...itens];
-  const ok = (nome: string) => { const g = grupos[nome]; return !!g && g.ok && !g.ausentes?.length; };
+  // Fonte configurada e ausente é estado normal no kit: não pode impedir que um problema resolvido se encerre.
+  const ok = (nome: string) => grupos[nome]?.ok !== false;
   const desde = marcarOcorrencias(arq, todos.map((x) => ({ chave: x.chave, grupo: x.grupo })), ok, agora);
   for (const x of todos) x.desde = desde.get(x.chave);
 }

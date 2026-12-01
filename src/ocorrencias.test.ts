@@ -36,15 +36,20 @@ describe('ocorrências (Feito volta só quando o problema surge de novo)', () =>
     expect(marcarOcorrencias(f, k, ok, 1300 + 3 * AUSENCIA_S).get('disco:raiz')).toBe(1000);
   });
 
-  it('fonte ausente (ok, mas com "ausentes") não conta como leitura válida', () => {
+  it('grupo que respondeu (mesmo com fonte ausente) encerra; grupo que caiu não', () => {
     const f = arq();
-    const al: AlertaPainel[] = [{ chave: 'rodada-presa:robo:1', nivel: 'erro', grupo: 'producao', texto: 'x' }];
-    carimbarOcorrencias(f, { producao: { ok: true, gerado_em: 0 } }, al, [], 1000);
-    expect(al[0].desde).toBe(1000);
-    carimbarOcorrencias(f, { producao: { ok: true, gerado_em: 0, ausentes: ['rodadas.jsonl'] } }, [], [], 1000 + 2 * AUSENCIA_S);
-    const deNovo: AlertaPainel[] = [{ ...al[0], desde: undefined }];
-    carimbarOcorrencias(f, { producao: { ok: true, gerado_em: 0 } }, deNovo, [], 1100 + 2 * AUSENCIA_S);
-    expect(deNovo[0].desde).toBe(1000);
+    const al = (): AlertaPainel[] => [{ chave: 'servico:robo', nivel: 'erro', grupo: 'bots', texto: 'x' }];
+    const a1 = al();
+    carimbarOcorrencias(f, { bots: { ok: true, gerado_em: 0 } }, a1, [], 1000);
+    expect(a1[0].desde).toBe(1000);
+    carimbarOcorrencias(f, { bots: { ok: false, gerado_em: 0 } }, [], [], 1000 + 2 * AUSENCIA_S);
+    const a2 = al();
+    carimbarOcorrencias(f, { bots: { ok: true, gerado_em: 0 } }, a2, [], 1100 + 2 * AUSENCIA_S);
+    expect(a2[0].desde).toBe(1000);
+    carimbarOcorrencias(f, { bots: { ok: true, gerado_em: 0, ausentes: ['banco do robo'] } }, [], [], 1100 + 4 * AUSENCIA_S);
+    const a3 = al();
+    carimbarOcorrencias(f, { bots: { ok: true, gerado_em: 0 } }, a3, [], 1200 + 4 * AUSENCIA_S);
+    expect(a3[0].desde).toBe(1200 + 4 * AUSENCIA_S);
   });
 
   it('todo item tem chave estável, igual à do alerta do mesmo problema', () => {
@@ -85,9 +90,15 @@ describe('contas do Codex (uma por pasta ~/.codex*)', () => {
   it('config explícita vence a descoberta; sessoes_codex null desliga', () => {
     const h = mkdtempSync(join(tmpdir(), 'home-'));
     expect(normalizarConfig({ creditos: { codex_homes: ['~/contas/a', '~/contas/b'] } }, h).creditos.codex_homes).toEqual([join(h, 'contas/a'), join(h, 'contas/b')]);
-    expect(normalizarConfig({ creditos: { sessoes_codex: '~/outra/sessions' } }, h).creditos.codex_homes).toEqual([join(h, 'outra')]);
+    expect(normalizarConfig({ creditos: { sessoes_codex: '~/outra/sessions' } }, h).creditos.codex_homes).toEqual([join(h, '.codex'), join(h, 'outra')]);
     expect(normalizarConfig({ creditos: { sessoes_codex: null } }, h).creditos.codex_homes).toEqual([]);
     expect(normalizarConfig({ creditos: { codex_homes: null } }, h).creditos.codex_homes).toEqual([]);
+  });
+
+  it('config do exemplo (sessoes_codex = ~/.codex/sessions) ainda acha as outras contas', () => {
+    const h = mkdtempSync(join(tmpdir(), 'home-'));
+    for (const n of ['.codex', '.codex-trabalho']) { mkdirSync(join(h, n)); writeFileSync(join(h, n, 'auth.json'), '{}'); }
+    expect(normalizarConfig({ creditos: { sessoes_codex: '~/.codex/sessions' } }, h).creditos.codex_homes).toEqual([join(h, '.codex'), join(h, '.codex-trabalho')]);
   });
 
   it('plano Plus: a semana vem da janela secundária; janela que passou mostra "(zerou)" com 0 %', async () => {
