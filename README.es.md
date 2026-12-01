@@ -40,12 +40,12 @@ que ya está en la máquina. Inspirado en el panel de INEMA.
 
 | Cuadro | Qué muestra | De dónde viene |
 |---|---|---|
-| Esperando você (Esperándote) | fallas, ejecuciones atascadas, esperas que superaron el límite, terminales interrumpidas, avisos con plazo, tus pendientes | reúne los otros grupos + archivo de pendientes |
+| Esperando você (Esperándote) | fallas, ejecuciones atascadas, esperas que superaron el límite, terminales interrumpidas, avisos con plazo, tus pendientes (en Jarvis cada ítem tiene **Visto / Depois / Feito**: visto / después / hecho) | reúne los otros grupos + archivo de pendientes |
 | Máquina (Máquina) | memoria (y caché del disco), disco, carga, reinicios, GPU sin memoria | `/proc`, `statfs`, `journalctl` |
 | Bots (Bots) | servicios de systemd y, de cada base de datos SQLite, en ejecución / en cola / fallas en 24 h | `systemctl --user`, bases de datos de la configuración (solo lectura) |
 | Produção (Producción) | ejecuciones del día, atascadas (> 90 min), fallas, esperas largas, próximos temporizadores | `rodadas.jsonl`, archivo de esperas, `systemctl --user list-timers` |
 | Publicação (Publicación) | envíos de hoy y de la semana por canal y **las colas elemento por elemento** | historial JSONL + colas de la configuración |
-| Créditos e logins (Créditos e inicios de sesión) | % de los límites de Claude y Codex y avisos manuales con plazo | JSON de tu statusline, `~/.codex/sessions`, `avisos.json` |
+| Créditos e logins (Créditos e inicios de sesión) | % de los límites de Claude, **una tarjeta por cuenta de Codex** (semana y ventana de 5 h; una cuenta sin uso por 7 días aparece como "parada") y avisos manuales con plazo | JSON de tu statusline, carpetas `~/.codex*`, `avisos.json` |
 | Sites (Sitios) | si cada sitio respondió y en cuánto tiempo (1 GET cada 5 min, solo con el panel abierto) | lista de la configuración |
 | Vagas (Tareas) | cuántas tareas pesadas pueden ejecutarse juntas por clase (gpu, render…) y quién ocupa cada lugar | archivo de tareas + comando de estado (opcionales) |
 | Terminais (Terminales) | sesiones de Claude Code activas e interrumpidas: proyecto, modelo, contexto, última actividad | `~/.claude/sessions` + `~/.claude/projects` |
@@ -67,6 +67,14 @@ que ya está en la máquina. Inspirado en el panel de INEMA.
 **Jarvis (`/jarvis`)** — los mismos datos en una interfaz HUD: núcleo animado, frase breve
 por sistema, agenda de temporizadores, saludo hablado «Buenos días, <nombre>» (el nombre viene de la configuración) y atajos
 de teclado (1 Buenos días · 2 Estado · 3 Qué espera · 4 Modo enfoque · 5 Cambiar vista).
+
+En la lista **Esperando você** de Jarvis cada ítem tiene tres botones (quedan solo en tu navegador):
+
+- **Visto**: el ítem queda en la lista, atenuado, y deja de contar como abierto (no pinta de rojo).
+- **Depois** (después): desaparece por 3 h y vuelve.
+- **Feito** (hecho): sale de la lista y solo vuelve si el problema aparece de nuevo. El panel
+  guarda desde cuándo existe cada problema (`ocorrencias.json` en la carpeta de datos); si
+  desaparece por 15 min y vuelve, cuenta como problema nuevo y la marca anterior deja de valer.
 
 ## Instalación
 
@@ -128,7 +136,8 @@ Otra ruta: `PAINEL_CONFIG=/caminho/config.json`.
 | `publicacao.historico` | JSONL de envíos `{data, canal, titulo, url, video_id}` | — |
 | `publicacao.filas` | lista de `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = quién consume la cola, solo para lectura humana) | `[]` |
 | `creditos.limites_claude` | JSON que tu statusline guarda con `rate_limits` | — |
-| `creditos.sessoes_codex` | carpeta de sesiones de Codex | `~/.codex/sessions` |
+| `creditos.sessoes_codex` | carpeta de sesiones de Codex (lectura única, usada cuando no hay cuentas; `null` apaga Codex) | `~/.codex/sessions` |
+| `creditos.codex_homes` | una carpeta por cuenta de Codex, cada una con `sessions/` (una tarjeta por cuenta) | toda `~/.codex` y `~/.codex-<nombre>` con `auth.json` |
 | `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
 | `sites` | URLs que se deben comprobar | `[]` |
 | `vagas.arquivo` | `{"gpu": 1, "_teto": {"gpu": 2}}` | — |

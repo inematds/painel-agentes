@@ -1,6 +1,6 @@
 {
   "name": "painel-agentes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Painel de monitoramento para quem roda agentes de IA numa máquina: máquina, bots, produção, filas, créditos, sites, vagas e sessões do Claude Code — com visual clássico e Jarvis.",
   "type": "module",
   "main": "dist/index.js",

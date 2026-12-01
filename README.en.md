@@ -40,12 +40,12 @@ what is already on the machine. Inspired by the INEMA dashboard.
 
 | Panel | What it shows | Source |
 |---|---|---|
-| Esperando você (Waiting for you) | failures, stuck runs, waits past their limit, interrupted terminals, deadline alerts, your pending items | combines the other groups + pending-items file |
+| Esperando você (Waiting for you) | failures, stuck runs, waits past their limit, interrupted terminals, deadline alerts, your pending items (in Jarvis each item has **Visto / Depois / Feito**: seen / later / done) | combines the other groups + pending-items file |
 | Máquina (Machine) | memory (and disk cache), disk, load, reboots, GPU out of memory | `/proc`, `statfs`, `journalctl` |
 | Bots (Bots) | systemd services and, for each SQLite database, running / queued / failures in the last 24 h | `systemctl --user`, config databases (read-only) |
 | Produção (Production) | today's runs, stuck runs (> 90 min), failures, long waits, upcoming timers | `rodadas.jsonl`, waits file, `systemctl --user list-timers` |
 | Publicação (Publishing) | today's and this week's sends by channel and **queues item by item** | JSONL history + config queues |
-| Créditos e logins (Credits and logins) | % of Claude and Codex limits and manual deadline alerts | your statusline JSON, `~/.codex/sessions`, `avisos.json` |
+| Créditos e logins (Credits and logins) | % of Claude limits, **one card per Codex account** (week and 5 h window; an account unused for 7 days shows as "parada", stopped) and manual deadline alerts | your statusline JSON, `~/.codex*` folders, `avisos.json` |
 | Sites (Sites) | whether each site responded and how long it took (1 GET every 5 min, only while the dashboard is open) | config list |
 | Vagas (Slots) | how many heavy jobs can run at once per class (gpu, render…) and what is occupying them | slots file + status command (optional) |
 | Terminais (Terminals) | active and interrupted Claude Code sessions: project, model, context, last activity | `~/.claude/sessions` + `~/.claude/projects` |
@@ -68,6 +68,14 @@ what is already on the machine. Inspired by the INEMA dashboard.
 **Jarvis (`/jarvis`)** — the same data in a HUD-style view: animated core, a short description
 for each system, timer schedule, spoken "Good morning, <name>" (the name comes from the config),
 and keyboard shortcuts (1 Good morning · 2 Status · 3 What's waiting · 4 Focus mode · 5 Switch view).
+
+In the Jarvis **Esperando você** list each item has three buttons (stored only in your browser):
+
+- **Visto** (seen): stays in the list, dimmed, and no longer counts as open (no red).
+- **Depois** (later): hidden for 3 h, then back.
+- **Feito** (done): leaves the list and only comes back if the problem shows up again. The panel
+  records when each problem started (`ocorrencias.json` in the data folder); if it disappears
+  for 15 min and returns, it counts as a new problem and the old mark no longer applies.
 
 ## Installation
 
@@ -129,7 +137,8 @@ To use another path: `PAINEL_CONFIG=/path/config.json`.
 | `publicacao.historico` | JSONL of sends `{data, canal, titulo, url, video_id}` | — |
 | `publicacao.filas` | list of `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = who consumes the queue, for human reading only) | `[]` |
 | `creditos.limites_claude` | JSON written by your statusline with `rate_limits` | — |
-| `creditos.sessoes_codex` | Codex sessions folder | `~/.codex/sessions` |
+| `creditos.sessoes_codex` | Codex sessions folder (single reading, used when there are no accounts; `null` turns Codex off) | `~/.codex/sessions` |
+| `creditos.codex_homes` | one folder per Codex account, each with `sessions/` (one card per account) | every `~/.codex` and `~/.codex-<name>` with `auth.json` |
 | `creditos.avisos` | list `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
 | `sites` | URLs to check | `[]` |
 | `vagas.arquivo` | `{"gpu": 1, "_teto": {"gpu": 2}}` | — |

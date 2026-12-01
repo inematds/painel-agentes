@@ -2,9 +2,9 @@
 // nome falado, servidor tmux) vem daqui. Lida de `painel.config.json` (ou do
 // caminho em PAINEL_CONFIG). Toda chave é opcional: sem ela, o grupo aparece
 // como "não configurado" — nunca erro.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 export type FormatoFila = 'json' | 'txt' | 'esperas';
 export interface FilaCfg { chave: string; nome: string; arquivo: string; formato: FormatoFila; quem: string }
@@ -26,7 +26,8 @@ export interface ConfigPainel {
   bots: BotCfg[];
   producao: { rodadas: string | null; esperas: string | null; timers: boolean; timers_ignorar: string | null };
   publicacao: { historico: string | null; filas: FilaCfg[] };
-  creditos: { limites_claude: string | null; sessoes_codex: string | null; avisos: string | null };
+  /** `codex_homes`: uma pasta por conta do Codex (cada uma com `sessions/`). */
+  creditos: { limites_claude: string | null; sessoes_codex: string | null; codex_homes: string[]; avisos: string | null };
   sites: string[];
   vagas: { arquivo: string | null; status_comando: string[] | null; mudar_comando: string | null; internas: Record<string, Record<string, number>> };
   terminais: { sessoes_claude: string | null; projetos_claude: string | null; retratos: string | null; comando: string | null; unidades: Record<string, string> };
@@ -51,6 +52,23 @@ const str = (v: unknown, padrao: string) => (typeof v === 'string' && v.trim() ?
 const num = (v: unknown, padrao: number) => (typeof v === 'number' && Number.isFinite(v) ? v : padrao);
 const lista = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()) : []);
 const mapaTexto = (v: unknown): Record<string, string> => Object.fromEntries(Object.entries(obj(v)).filter(([, x]) => typeof x === 'string')) as Record<string, string>;
+
+/** Toda pasta ~/.codex ou ~/.codex-<nome> com login (auth.json) é uma conta; sem nenhuma, ~/.codex. */
+export function pastasCodex(home = homedir()): string[] {
+  let nomes: string[] = [];
+  try { nomes = readdirSync(home).filter((n) => /^\.codex(-[\w.-]+)?$/.test(n)).sort(); } catch { /* sem home */ }
+  const com = nomes.map((n) => resolve(home, n)).filter((p) => existsSync(join(p, 'auth.json')));
+  return com.length ? com : [resolve(home, '.codex')];
+}
+
+/** Contas do Codex: lista na config vence; senão a pasta-mãe de `sessoes_codex` (null = Codex desligado); senão descoberta. */
+function contasCodex(cred: Record<string, unknown>, home: string): string[] {
+  const x = (p: unknown) => expandir(p, home);
+  if (Array.isArray(cred.codex_homes)) return lista(cred.codex_homes).map((p) => x(p)).filter((p): p is string => !!p);
+  if (cred.codex_homes === null || cred.codex_homes === false || cred.sessoes_codex === null) return [];
+  const s = x(cred.sessoes_codex);
+  return s ? [dirname(s)] : pastasCodex(home);
+}
 
 /** Monta a config final a partir do JSON bruto (tolerante: chave errada é ignorada). */
 export function normalizarConfig(bruto: unknown, home = homedir()): ConfigPainel {
@@ -89,6 +107,7 @@ export function normalizarConfig(bruto: unknown, home = homedir()): ConfigPainel
     creditos: {
       limites_claude: x(cred.limites_claude),
       sessoes_codex: def(cred.sessoes_codex, '~/.codex/sessions'),
+      codex_homes: contasCodex(cred, home),
       avisos: def(cred.avisos, '~/.config/painel-agentes/avisos.json'),
     },
     sites: lista(b.sites).filter((s) => /^https?:\/\//.test(s)),

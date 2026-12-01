@@ -32,6 +32,7 @@
   "creditos": {
     "limites_claude": "/tmp/limites-claude.json",
     "sessoes_codex": "~/.codex/sessions",
+    "codex_homes": ["~/.codex", "~/.codex-trabalho"],
     "avisos": "~/.config/painel-agentes/avisos.json"
   },
 

@@ -23,6 +23,14 @@ describe('tela JARVIS', () => {
     expect(JARVIS_JS).toMatch(/fetch\('\/api\/painel\/terminal\/enviar',\{method:'POST'[^}]*'X-Painel':'1'/);
   });
 
+  it('"Esperando você" tem Visto, Depois e Feito pela chave fixa do item (marcas antigas por texto são descartadas)', () => {
+    for (const b of ["'visto','Visto'", "'depois','Depois'", "'feito','Feito'"]) expect(JARVIS_JS).toContain(b);
+    expect(JARVIS_JS).toContain('function idAlerta(a){return a.chave||');
+    expect(JARVIS_JS).toContain('DEPOIS_H=3');
+    expect(JARVIS_JS).not.toContain("'aprovado'");
+    expect(JARVIS_JS).toContain('function sistemas(){var al=alertasAbertos();');
+  });
+
   it('o nome falado vem da API (padrão "você"), não do código', () => {
     expect(JARVIS_JS).toContain("var NOME='você'");
     expect(JARVIS_JS).toContain('NOME=D.tela.nome_falado');

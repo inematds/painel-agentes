@@ -56,4 +56,6 @@ export interface AlertaPainel {
   nivel: Nivel;
   grupo: NomeGrupo;
   texto: string;
+  /** Início da ocorrência atual (epoch s), posto pelo agregador. */
+  desde?: number;
 }

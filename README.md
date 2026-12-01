@@ -38,12 +38,12 @@ que já está na máquina. Inspirado no painel do INEMA.
 
 | Quadro | O que mostra | De onde vem |
 |---|---|---|
-| Esperando você | falhas, rodadas presas, esperas que passaram do teto, terminais interrompidos, avisos com prazo, suas pendências | junta os outros grupos + arquivo de pendências |
+| Esperando você | falhas, rodadas presas, esperas que passaram do teto, terminais interrompidos, avisos com prazo, suas pendências (no Jarvis, cada item tem **Visto / Depois / Feito**) | junta os outros grupos + arquivo de pendências |
 | Máquina | memória (e cache de disco), disco, carga, reinícios, GPU sem memória | `/proc`, `statfs`, `journalctl` |
 | Bots | serviços do systemd e, de cada banco SQLite, rodando / na fila / falhas 24 h | `systemctl --user`, bancos da config (só leitura) |
 | Produção | rodadas do dia, presas (> 90 min), falhas, esperas longas, próximos timers | `rodadas.jsonl`, arquivo de esperas, `systemctl --user list-timers` |
 | Publicação | envios de hoje e da semana por canal e **as filas item por item** | histórico JSONL + filas da config |
-| Créditos e logins | % dos limites do Claude e do Codex e avisos manuais com prazo | JSON da sua statusline, `~/.codex/sessions`, `avisos.json` |
+| Créditos e logins | % dos limites do Claude, **um cartão por conta do Codex** (semana e janela de 5 h; conta sem uso há 7 dias aparece como "parada") e avisos manuais com prazo | JSON da sua statusline, pastas `~/.codex*`, `avisos.json` |
 | Sites | se cada site respondeu e em quanto tempo (1 GET a cada 5 min, só com o painel aberto) | lista da config |
 | Vagas | quantos trabalhos pesados podem rodar juntos por classe (gpu, render…) e quem ocupa | arquivo de vagas + comando de status (opcionais) |
 | Terminais | sessões do Claude Code vivas e interrompidas: projeto, modelo, contexto, última atividade | `~/.claude/sessions` + `~/.claude/projects` |
@@ -65,6 +65,14 @@ que já está na máquina. Inspirado no painel do INEMA.
 **Jarvis (`/jarvis`)** — os mesmos dados num visual de HUD: núcleo animado, frase curta
 por sistema, agenda dos timers, "Bom dia, <nome>" falado (o nome vem da config) e atalhos
 de teclado (1 Bom dia · 2 Status · 3 O que espera · 4 Modo foco · 5 Trocar visão).
+
+Na lista **Esperando você** do Jarvis, cada item tem três botões (ficam só no seu navegador):
+
+- **Visto**: o item fica na lista, apagado, e para de contar como aberto (não pinta de vermelho).
+- **Depois**: some por 3 h e volta.
+- **Feito**: sai da lista e só volta se o problema aparecer de novo. O painel guarda desde
+  quando cada problema existe (`ocorrencias.json` na pasta de dados); se ele sumir por 15 min
+  e voltar, conta como problema novo e a marca antiga deixa de valer.
 
 ## Instalação
 
@@ -126,7 +134,8 @@ Outro caminho: `PAINEL_CONFIG=/caminho/config.json`.
 | `publicacao.historico` | JSONL de envios `{data, canal, titulo, url, video_id}` | — |
 | `publicacao.filas` | lista de `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = quem consome a fila, só para leitura humana) | `[]` |
 | `creditos.limites_claude` | JSON que a sua statusline grava com `rate_limits` | — |
-| `creditos.sessoes_codex` | pasta das sessões do Codex | `~/.codex/sessions` |
+| `creditos.sessoes_codex` | pasta das sessões do Codex (leitura única, usada quando não há contas; `null` desliga o Codex) | `~/.codex/sessions` |
+| `creditos.codex_homes` | uma pasta por conta do Codex, cada uma com `sessions/` (um cartão por conta) | toda `~/.codex` e `~/.codex-<nome>` com `auth.json` |
 | `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
 | `sites` | URLs a checar | `[]` |
 | `vagas.arquivo` | `{"gpu": 1, "_teto": {"gpu": 2}}` | — |

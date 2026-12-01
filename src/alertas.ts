@@ -79,7 +79,10 @@ export const REGRAS: Regra[] = [
     const c = g.creditos.dados;
     const out = (c?.claude.limites ?? []).filter((l) => l.pct > LIMITES.limitePct)
       .map((l) => ({ chave: `limite-claude:${l.nome}`, nivel: 'aviso' as const, texto: `Claude ${l.nome}: ${l.pct}% usado` }));
-    if (c?.codex && c.codex.pct > LIMITES.limitePct) out.push({ chave: 'limite-codex:semana', nivel: 'aviso', texto: `Codex: ${c.codex.pct}% do limite usado` });
+    // Uma conta por pasta ~/.codex*: alerta por conta e janela. Sem contas, vale a leitura única.
+    const contas = (c?.contas ?? []).filter((k) => !k.parada);
+    for (const k of contas) for (const l of k.limites) if (l.pct > LIMITES.limitePct) out.push({ chave: `limite-codex:${k.conta}:${l.janela_h ?? 'x'}`, nivel: 'aviso', texto: `Codex ${k.conta} · ${l.nome}: ${l.pct}% usado` });
+    if (!c?.contas?.length && c?.codex && c.codex.pct > LIMITES.limitePct) out.push({ chave: 'limite-codex:semana', nivel: 'aviso', texto: `Codex: ${c.codex.pct}% do limite usado` });
     return out;
   } },
   { id: 'aviso-manual', grupo: 'creditos', avaliar: (g) => (g.creditos.dados?.avisos ?? [])

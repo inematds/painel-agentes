@@ -11,6 +11,9 @@ import { coletarPublicacao } from './fontes/publicacao.js';
 import { coletarSites } from './fontes/sites.js';
 import { coletarPendencias, coletarTerminais } from './fontes/terminais.js';
 import { coletarVagas, type DadosVagas } from './fontes/vagas.js';
+import { marcarOcorrencias } from './ocorrencias.js';
+import { join } from 'node:path';
+
 import type { AlertaPainel, Coleta, DepsPainel, Grupo, NomeGrupo } from './tipos.js';
 
 async function grupo<T>(d: DepsPainel, f: () => Promise<Coleta<T>> | Coleta<T>): Promise<Grupo<T>> {
@@ -22,18 +25,28 @@ async function grupo<T>(d: DepsPainel, f: () => Promise<Coleta<T>> | Coleta<T>):
   }
 }
 
-export interface ItemEsperando { tipo: string; texto: string; nivel: 'erro' | 'aviso' | 'info'; grupo: NomeGrupo }
+/** `chave` é estável (id do evento, nunca texto com número que muda): as marcas Visto/Depois/Feito da tela usam ela.
+ *  Quando o mesmo problema também vira alerta, a chave é a mesma e a tela mostra uma linha só. */
+export interface ItemEsperando { chave: string; desde?: number; tipo: string; texto: string; nivel: 'erro' | 'aviso' | 'info'; grupo: NomeGrupo }
 
 export function montarEsperando(g: GruposColetados, pendencias: { titulo: string }[] | null): ItemEsperando[] {
   const out: ItemEsperando[] = [];
-  for (const b of g.bots.dados?.bots ?? []) for (const f of b.falhas_24h) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'bots', texto: `${b.nome} #${f.id}${f.tarefa ? ' ' + f.tarefa : ''} falhou` });
-  for (const r of g.producao.dados?.falhas ?? []) out.push({ tipo: 'falha', nivel: 'erro', grupo: 'producao', texto: `${r.unidade} falhou${r.motivo ? ': ' + r.motivo : ''}` });
-  for (const r of g.producao.dados?.presas ?? []) out.push({ tipo: 'presa', nivel: 'erro', grupo: 'producao', texto: `${r.unidade} parada há ${r.aberta_min} min` });
-  for (const e of g.producao.dados?.esperas ?? []) if (((e.estado === 'falhou' || e.estado === 'parado') && e.recente) || e.passou_teto) out.push({ tipo: 'espera', nivel: 'aviso', grupo: 'producao', texto: `Espera ${e.chave}: ${e.passou_teto ? 'passou do teto' : e.estado}` });
-  for (const t of g.terminais.dados?.interrompidos ?? []) out.push({ tipo: 'terminal', nivel: 'aviso', grupo: 'terminais', texto: `Terminal interrompido em ${t.projeto}` });
-  for (const a of g.creditos.dados?.avisos ?? []) out.push({ tipo: 'manual', nivel: a.vencido || a.nivel === 'erro' ? 'erro' : a.nivel === 'info' ? 'info' : 'aviso', grupo: 'creditos', texto: a.ate && /^\d{4}-\d{2}-\d{2}/.test(a.ate) ? `${a.titulo} até ${a.ate.slice(8, 10)}/${a.ate.slice(5, 7)}` : a.ate ? `${a.titulo} até ${a.ate}` : a.titulo });
-  for (const p of pendencias ?? []) out.push({ tipo: 'pendencia', nivel: 'info', grupo: 'esperando', texto: p.titulo });
+  for (const b of g.bots.dados?.bots ?? []) for (const f of b.falhas_24h) out.push({ chave: `job-falhou:${b.nome}:${f.id}`, tipo: 'falha', nivel: 'erro', grupo: 'bots', texto: `${b.nome} #${f.id}${f.tarefa ? ' ' + f.tarefa : ''} falhou` });
+  for (const r of g.producao.dados?.falhas ?? []) out.push({ chave: `rodada-falhou:${r.unidade}:${r.edicao ?? r.fim}`, tipo: 'falha', nivel: 'erro', grupo: 'producao', texto: `${r.unidade} falhou${r.motivo ? ': ' + r.motivo : ''}` });
+  for (const r of g.producao.dados?.presas ?? []) out.push({ chave: `rodada-presa:${r.unidade}:${r.inicio}`, tipo: 'presa', nivel: 'erro', grupo: 'producao', texto: `${r.unidade} parada há ${r.aberta_min} min` });
+  for (const e of g.producao.dados?.esperas ?? []) if (((e.estado === 'falhou' || e.estado === 'parado') && e.recente) || e.passou_teto) out.push({ chave: `espera:${e.chave}:${e.estado}`, tipo: 'espera', nivel: 'aviso', grupo: 'producao', texto: `Espera ${e.chave}: ${e.passou_teto ? 'passou do teto' : e.estado}` });
+  for (const t of g.terminais.dados?.interrompidos ?? []) out.push({ chave: `terminal-interrompido:${t.session_id}`, tipo: 'terminal', nivel: 'aviso', grupo: 'terminais', texto: `Terminal interrompido em ${t.projeto}` });
+  for (const a of g.creditos.dados?.avisos ?? []) out.push({ chave: `manual:${a.titulo}`, tipo: 'manual', nivel: a.vencido || a.nivel === 'erro' ? 'erro' : a.nivel === 'info' ? 'info' : 'aviso', grupo: 'creditos', texto: a.ate && /^\d{4}-\d{2}-\d{2}/.test(a.ate) ? `${a.titulo} até ${a.ate.slice(8, 10)}/${a.ate.slice(5, 7)}` : a.ate ? `${a.titulo} até ${a.ate}` : a.titulo });
+  for (const p of pendencias ?? []) out.push({ chave: `pendencia:${p.titulo}`, tipo: 'pendencia', nivel: 'info', grupo: 'esperando', texto: p.titulo });
   return out;
+}
+
+/** Põe `desde` (início da ocorrência atual) em cada alerta e item. Leitura válida = grupo ok e sem fonte ausente. */
+export function carimbarOcorrencias(arq: string, grupos: Record<string, Grupo<unknown> | undefined>, alertas: AlertaPainel[], itens: ItemEsperando[], agora: number): void {
+  const todos: { chave: string; grupo: string; desde?: number }[] = [...alertas, ...itens];
+  const ok = (nome: string) => { const g = grupos[nome]; return !!g && g.ok && !g.ausentes?.length; };
+  const desde = marcarOcorrencias(arq, todos.map((x) => ({ chave: x.chave, grupo: x.grupo })), ok, agora);
+  for (const x of todos) x.desde = desde.get(x.chave);
 }
 
 /** O que a tela precisa saber da config (nada de caminho nem segredo). */
@@ -70,5 +83,7 @@ export async function montarPainel(d: DepsPainel): Promise<Painel> {
     return { dados: { itens: montarEsperando(g, pend) }, ausentes: pend === null ? ['arquivo de pendências'] : [] };
   });
   const alertas = avaliarAlertas(g, d.agora(), { memoriaGb: d.cfg.maquina.memoria_min_gb, discoPct: d.cfg.maquina.disco_max_pct });
+  // Início de cada ocorrência: Feito some da tela até o mesmo problema voltar. O modo demonstração não passa por aqui.
+  try { carimbarOcorrencias(join(d.cfg.pasta_dados, 'ocorrencias.json'), { ...g, vagas, esperando }, alertas, esperando.dados?.itens ?? [], d.agora()); } catch { /* nunca derruba o painel */ }
   return { versao: d.versao, gerado_em: d.agora(), ms: Date.now() - t0, tela: telaCfg(d), grupos: { ...g, vagas, esperando }, alertas };
 }

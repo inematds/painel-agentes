@@ -128,7 +128,12 @@ export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Pa
 
   const creditos = {
     claude: { limites: [{ nome: '5 horas', pct: 37, reset_em: agora + 2 * H }, { nome: 'Semana (todos)', pct: 64, reset_em: agora + 3 * 86400 }, { nome: 'Semana · Opus', pct: 83, reset_em: agora + 3 * 86400 }], idade_s: 120 },
-    codex: { pct: 22, reset_em: agora + 4 * 86400, janela_h: 168, plano: 'pro', idade_s: 900 },
+    codex: { pct: 22, reset_em: agora + 4 * 86400, janela_h: 168, janelas: [{ pct: 22, reset_em: agora + 4 * 86400, janela_h: 168 }], plano: 'pro', idade_s: 900 },
+    // Uma conta por pasta ~/.codex*: uma em uso (semana + 5 h) e uma com login, mas parada.
+    contas: [
+      { servico: 'Codex' as const, conta: 'padrão', limites: [{ nome: 'Semana', pct: 22, reset_em: agora + 4 * 86400, dias: 4, janela_h: 168 }, { nome: 'Janela de 5 h', pct: 41, reset_em: agora + 2 * H, dias: 0, janela_h: 5 }], idade_s: 900, plano: 'plus' },
+      { servico: 'Codex' as const, conta: 'trabalho', limites: [], idade_s: 9 * 86400, plano: null, parada: true },
+    ],
     avisos: [
       { titulo: 'Renovar o login do serviço de vídeo', ate: new Date((agora + 2 * 86400) * 1000).toISOString().slice(0, 10), nivel: 'aviso' as const, vencido: false, dias: 2 },
       { titulo: 'Trocar a senha do roteador', ate: null, nivel: 'info' as const, vencido: false, dias: null },
