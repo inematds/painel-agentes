@@ -77,11 +77,11 @@ export const REGRAS: Regra[] = [
     .filter((s) => !s.ok).map((s) => ({ chave: `site-fora:${host(s.url)}`, nivel: 'erro' as const, texto: `${host(s.url)} fora do ar (${s.erro ?? 'sem resposta'})` })) },
   { id: 'limite', grupo: 'creditos', avaliar: (g) => {
     const c = g.creditos.dados;
-    const out = (c?.claude.limites ?? []).filter((l) => l.pct > LIMITES.limitePct)
+    const out = (c?.contas?.some((k) => k.servico === 'Claude') ? [] : c?.claude.limites ?? []).filter((l) => l.pct > LIMITES.limitePct)
       .map((l) => ({ chave: `limite-claude:${l.nome}`, nivel: 'aviso' as const, texto: `Claude ${l.nome}: ${l.pct}% usado` }));
     // Uma conta por pasta ~/.codex*: alerta por conta e janela. Sem contas, vale a leitura única.
     const contas = (c?.contas ?? []).filter((k) => !k.parada);
-    for (const k of contas) for (const l of k.limites) if (l.pct > LIMITES.limitePct) out.push({ chave: `limite-codex:${k.conta}:${l.janela_h ?? 'x'}`, nivel: 'aviso', texto: `Codex ${k.conta} · ${l.nome}: ${l.pct}% usado` });
+    for (const k of contas) for (const l of k.limites) if (l.pct > LIMITES.limitePct) out.push({ chave: k.servico === 'Claude' ? `limite-claude:${k.padrao && k.conta === 'padrão' ? '' : k.conta + ':'}${l.nome}` : `limite-codex:${k.conta}:${l.janela_h ?? 'x'}`, nivel: 'aviso', texto: `${k.servico} ${k.conta} · ${l.nome}: ${l.pct}% usado` });
     if (!c?.contas?.length && c?.codex && c.codex.pct > LIMITES.limitePct) out.push({ chave: 'limite-codex:semana', nivel: 'aviso', texto: `Codex: ${c.codex.pct}% do limite usado` });
     return out;
   } },

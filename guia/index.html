@@ -170,7 +170,7 @@
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Banner: terminais, robôs, filas, créditos, organizar e conversar" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>👀 Vê tudo de relance</h3><p>Nove quadros: o que espera você, máquina, bots, produção, publicação, créditos, sites, vagas e terminais. Cada um diz em uma frase se está tudo bem.</p></div>
-    <div class="card"><h3>🧩 Organiza do seu jeito</h3><p>O botão <b>Organizar</b> troca os quadros de lugar (tocando ou arrastando). Três jeitos de ver — Lista, Ícones e Imagens — e uma versão Jarvis com voz.</p></div>
+    <div class="card"><h3>🧩 Organiza do seu jeito</h3><p>O botão <b>Organizar</b> troca os quadros de lugar (tocando em dois quadros). Três jeitos de ver — Lista, Ícones e Gráficos, com voz no Jarvis.</p></div>
     <div class="card"><h3>💬 Conversa com eles</h3><p>Abra uma sessão e leia a conversa, veja a tela ao vivo e, se você ligar, digite nela. A gaveta <b>Conversar</b> fala com um bot seu ou com um terminal.</p></div>
   </div>
 </div></section>
@@ -178,20 +178,18 @@
 <section id="telas"><div class="wrap">
   <span class="chip">As telas</span>
   <h2>Como fica na prática</h2>
-  <p class="sub">Todas as imagens abaixo são do <b>modo demonstração</b>: dados inventados, nada de ninguém. É exatamente o que você vê ao rodar <code>npm run demo</code>.</p>
+  <p class="sub">As imagens foram geradas no modo demonstração, com dados fictícios. Use <code>npm run demo</code> para várias contas ou <code>npm run demo:uma</code> para uma.</p>
   <div class="shots">
-    <figure class="wide"><a href="assets/print-lista.jpg" target="_blank" rel="noopener"><img src="assets/print-lista.jpg" alt="Painel clássico no modo Lista com os nove quadros" loading="lazy"></a><figcaption><b>Painel clássico — Lista</b>No topo, a faixa de alertas (erros em vermelho, avisos com !). Embaixo, os quadros. Em <i>Terminais</i>, 👤 é sessão aberta por você e 🤖 é sessão aberta por um robô.</figcaption></figure>
-    <figure><a href="assets/print-imagens.jpg" target="_blank" rel="noopener"><img src="assets/print-imagens.jpg" alt="Painel no modo Imagens" loading="lazy"></a><figcaption><b>Modo Imagens</b>Produção, publicação e terminais viram cartões com imagem. Bom para uma TV no canto da sala.</figcaption></figure>
-    <figure><a href="assets/print-publicacao.jpg" target="_blank" rel="noopener"><img src="assets/print-publicacao.jpg" alt="Detalhe de Publicação com as filas item por item" loading="lazy"></a><figcaption><b>Publicação: as filas item por item</b>Cada item tem um estado só, seja qual for o formato da sua fila.</figcaption></figure>
-    <figure><a href="assets/print-sessao-dados.jpg" target="_blank" rel="noopener"><img src="assets/print-sessao-dados.jpg" alt="Sessão do Claude Code aberta na aba Dados" loading="lazy"></a><figcaption><b>Sessão — aba Dados</b>Quem abriu, como entrou, modelo, quanto do contexto já usou, custo equivalente e o último pedido.</figcaption></figure>
-    <figure><a href="assets/print-sessao-conteudo.jpg" target="_blank" rel="noopener"><img src="assets/print-sessao-conteudo.jpg" alt="Sessão na aba Conteúdo mostrando a conversa" loading="lazy"></a><figcaption><b>Sessão — aba Conteúdo</b>A conversa, só leitura, atualizando a cada 5 s. Chaves e senhas que aparecerem saem mascaradas.</figcaption></figure>
-    <figure><a href="assets/print-sessao-terminal.jpg" target="_blank" rel="noopener"><img src="assets/print-sessao-terminal.jpg" alt="Sessão na aba Terminal com a tela ao vivo" loading="lazy"></a><figcaption><b>Sessão — aba Terminal</b>A tela ao vivo. Digitar nela (Assumir) só com <code>PAINEL_ASSUMIR=1</code> e em sessões abertas no tmux do painel.</figcaption></figure>
-    <figure><a href="assets/print-organizar.jpg" target="_blank" rel="noopener"><img src="assets/print-organizar.jpg" alt="Modo Organizar ligado com os quadros tracejados" loading="lazy"></a><figcaption><b>Organizar</b>Os quadros ficam tracejados: toque num e depois no lugar para onde ele vai, ou arraste. Clique <b>Pronto</b>. Fica guardado neste aparelho.</figcaption></figure>
-    <figure><a href="assets/print-conversar.jpg" target="_blank" rel="noopener"><img src="assets/print-conversar.jpg" alt="Gaveta Conversar aberta ao lado do painel" loading="lazy"></a><figcaption><b>Gaveta Conversar</b>Escolha um bot ou um terminal e escreva. Tem os botões Esc, Ctrl+C, setas e Enter, e o <b>+ Novo terminal</b>.</figcaption></figure>
-    <figure class="wide"><a href="assets/print-jarvis.jpg" target="_blank" rel="noopener"><img src="assets/print-jarvis.jpg" alt="Versão Jarvis do painel, em estilo HUD" loading="lazy"></a><figcaption><b>Versão Jarvis (<code>/jarvis</code>)</b>Os mesmos dados num visual de HUD (painel no estilo de filme de ficção científica): núcleo animado, uma frase por sistema, "Bom dia" falado e atalhos de teclado (1 Bom dia · 2 Status · 3 O que espera · 4 Modo foco · 5 Trocar visão). Em "Esperando você", cada item tem <b>Visto</b> (fica apagado e para de cobrar), <b>Depois</b> (some por 3 h) e <b>Feito</b> (só volta se o problema aparecer de novo).</figcaption></figure>
+    <figure class="wide"><a href="assets/jarvis-lista.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-lista.jpg" alt="Lista e Esperando você" loading="lazy"></a><figcaption><b>Lista e Esperando você</b></figcaption></figure>
+    <figure><a href="assets/jarvis-icones.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-icones.jpg" alt="Ícones com várias contas" loading="lazy"></a><figcaption><b>Ícones com várias contas</b></figcaption></figure>
+    <figure><a href="assets/jarvis-uma-conta.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-uma-conta.jpg" alt="Ícones com uma conta" loading="lazy"></a><figcaption><b>Ícones com uma conta</b></figcaption></figure>
+    <figure><a href="assets/jarvis-graficos.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-graficos.jpg" alt="Gráficos de cotas e atividade" loading="lazy"></a><figcaption><b>Gráficos de cotas e atividade</b></figcaption></figure>
+    <figure><a href="assets/jarvis-filas.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-filas.jpg" alt="Publicação e filas" loading="lazy"></a><figcaption><b>Publicação e filas</b></figcaption></figure>
+    <figure><a href="assets/jarvis-integracoes.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-integracoes.jpg" alt="Integrações opcionais" loading="lazy"></a><figcaption><b>Integrações opcionais</b></figcaption></figure>
+    <figure><a href="assets/jarvis-terminais.jpg" target="_blank" rel="noopener"><img src="assets/jarvis-terminais.jpg" alt="Detalhe de uma sessão" loading="lazy"></a><figcaption><b>Detalhe de uma sessão</b></figcaption></figure>
   </div>
   <div class="phone">
-    <figure><img src="assets/print-celular.jpg" alt="Painel na largura de um celular" loading="lazy"></figure>
+    <figure><img src="assets/jarvis-celular.jpg" alt="Painel na largura de um celular" loading="lazy"></figure>
     <div>
       <h3 style="font-size:1.15rem;margin-bottom:.4em">No celular também</h3>
       <p class="mut">Os quadros se empilham e os botões quebram de linha. Para ver de fora de casa, use rede local ou VPN (uma rede privada entre seus aparelhos), com senha (veja <a href="#seguranca">Segurança</a>).</p>
@@ -215,7 +213,7 @@
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><h3>De onde vêm os dados</h3><ul><li>Sessões: <code>~/.claude/sessions</code> e <code>~/.claude/projects</code></li><li>Máquina: <code>/proc</code>, disco, <code>journalctl</code></li><li>Bots: <code>systemctl --user</code> e bancos SQLite (banco de dados num arquivo), só leitura</li></ul></div>
     <div class="card"><h3>O que você aponta na config</h3><ul><li>Arquivos de filas (JSON ou TXT)</li><li>Histórico de envios e rodadas (JSONL: arquivo de registro com um evento por linha)</li><li>Sites a checar, vagas, avisos com prazo</li></ul></div>
-    <div class="card"><h3>Duas caras, mesmos dados</h3><ul><li><code>/painel</code>: clássico, com Lista, Ícones e Imagens</li><li><code>/jarvis</code>: HUD com voz e atalhos</li><li>Voz ligada fala só os alertas novos</li></ul></div>
+    <div class="card"><h3>Uma tela Jarvis</h3><p>Lista, Ícones e Gráficos. O atalho antigo <code>/painel</code> abre <code>/jarvis</code>.</p></div>
   </div>
 </div></section>
 
@@ -246,9 +244,9 @@
 
   <div class="step"><div class="b">2</div><div>
     <h3>Conheça a tela no modo demonstração</h3>
-    <p>Dados inventados nos nove quadros, sem login, sem ler nada seu. Abra <code>http://127.0.0.1:3143/painel</code> e depois <code>/jarvis</code>.</p>
+    <p>Abra <code>http://127.0.0.1:3143/jarvis</code>.</p>
 <pre><span class="k">npm run demo</span>   <span class="c"># o mesmo que PAINEL_DEMO=1 node dist/index.js</span></pre>
-    <p>Teste os botões: Lista, Ícones, Imagens, <b>Organizar</b> (troque dois quadros de lugar), <b>Conversar</b> e clique numa sessão em <i>Terminais</i>. Pare com <code>Ctrl+C</code>.</p>
+    <p>Teste Lista, Ícones, Gráficos e Organizar. Abra uma sessão para ver os detalhes.</p>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
@@ -269,7 +267,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Suba o painel</h3>
-    <p>Abre em <code>http://127.0.0.1:3143/painel</code> — só neste computador.</p>
+    <p>Abra <code>http://127.0.0.1:3143/jarvis</code>.</p>
 <pre><span class="k">npm start</span></pre>
     <p>Para deixar rodando sempre, crie um serviço do systemd do usuário:</p>
 <pre><span class="c"># ~/.config/systemd/user/painel-agentes.service</span>

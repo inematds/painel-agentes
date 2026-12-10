@@ -36,7 +36,7 @@ what is already on the machine. Inspired by the INEMA dashboard.
 
 ## What appears on screen
 
-**Classic dashboard (`/painel`)** — 9 panels:
+Jarvis is the main screen. The old `/painel` shortcut opens `/jarvis`.
 
 | Panel | What it shows | Source |
 |---|---|---|
@@ -50,7 +50,7 @@ what is already on the machine. Inspired by the INEMA dashboard.
 | Vagas (Slots) | how many heavy jobs can run at once per class (gpu, render…) and what is occupying them | slots file + status command (optional) |
 | Terminais (Terminals) | active and interrupted Claude Code sessions: project, model, context, last activity | `~/.claude/sessions` + `~/.claude/projects` |
 
-- **Lista (List) / Ícones (Icons) / Imagens (Images)**: three ways to view production, publishing, and terminals.
+- **List / Icons / Charts**: three ways to view production, publishing, and terminals.
 - **Queues**: each item has a single status — `pendente`, `publicando`, `feito`, `erro`,
   `retirado` — regardless of whether your queue uses `status`, `estado`, `queued`, `done`…
   An empty or corrupted queue file becomes a red alert (a sign that the process consuming
@@ -59,8 +59,8 @@ what is already on the machine. Inspired by the INEMA dashboard.
   processes, model, context, cost), the **Conteúdo (Content)** tab (the conversation,
   read-only, with secrets masked), and the **Terminal (Terminal)** tab (live screen and typing:
   only when Assumir (Take over) is enabled and for sessions open in the dashboard's tmux).
-- **Organizar (Organize)**: rearrange the panels (tap one, then another, or drag them).
-  The layout is saved in your browser (`painel.layout`).
+- **Organizar (Organize)**: rearrange the panels (tap one, then another them).
+  The layout is saved in your browser (`jarvis.quadros`).
 - **Conversar (Chat)** (side drawer, off by default): talk to one of your bots over HTTP or
   to a session open in the dashboard's tmux, and open a **Novo terminal (New terminal)**.
 - **Voice**: when voice is enabled, the browser speaks only alerts that appear afterward.
@@ -85,7 +85,7 @@ cd painel-agentes
 npm ci && npm run build
 cp painel.config.exemplo.json painel.config.json   # edit the paths (or remove anything you don't use)
 npm run senha                                       # set the password (only the hash is stored on disk)
-npm start                                           # http://127.0.0.1:3143/painel
+npm start                                           # http://127.0.0.1:3143/jarvis
 ```
 
 Requirements: Node 20+ (tested on 22), Linux (machine data comes from `/proc`).
@@ -116,6 +116,8 @@ run any commands, or access the network. **No login**, so it only responds on
 `127.0.0.1` (binding externally is rejected) and all writes return 403. Useful for screenshots,
 video recording, and previewing the screen before configuration.
 
+Run `npm run demo:uma` for one account or `npm run demo` for several.
+
 ## Configuration (`painel.config.json`)
 
 Every key is optional. Without the key, the panel shows **"not configured"** — never an error.
@@ -137,6 +139,8 @@ To use another path: `PAINEL_CONFIG=/path/config.json`.
 | `publicacao.historico` | JSONL of sends `{data, canal, titulo, url, video_id}` | — |
 | `publicacao.filas` | list of `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = who consumes the queue, for human reading only) | `[]` |
 | `creditos.limites_claude` | JSON written by your statusline with `rate_limits` | — |
+| `creditos.contas_claude` | each profile can supply its own quota file; `padrao` marks the default | — |
+| `quadros` | optional JSON file with integration summaries | — |
 | `creditos.sessoes_codex` | Codex sessions folder (single reading, used when there are no accounts; `null` turns Codex off) | `~/.codex/sessions` |
 | `creditos.codex_homes` | one folder per Codex account, each with `sessions/` (one card per account) | every `~/.codex` and `~/.codex-<name>` with `auth.json` |
 | `creditos.avisos` | list `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
@@ -155,6 +159,10 @@ To use another path: `PAINEL_CONFIG=/path/config.json`.
 | `pendencias` | Markdown whose `- **title**` and `### title` entries (before `## Resolvidas`) become items | — |
 
 The complete example is in [`painel.config.exemplo.json`](painel.config.exemplo.json).
+
+The existing `creditos.limites_claude` still works for a single account. For multiple accounts, use `creditos.contas_claude` entries with `nome` (label), `limites` (status-line JSON path), and `padrao: true` for the default.
+
+Optional integrations read a local JSON file through `quadros`. Entries use `resumo` and `linhas` containing `rotulo` and `valor`. See the [Portuguese README](README.md) for the supported card keys.
 
 ## Security
 
@@ -186,7 +194,7 @@ The complete example is in [`painel.config.exemplo.json`](painel.config.exemplo.
 Legend: 🧠 you · ⚙️ script/service · 🤖 agent
 
 1. 🧠 **Install** — `npm ci && npm run build`.
-2. 🧠 **Preview the screen** — run `npm run demo` and open `http://127.0.0.1:3143/painel` (and `/jarvis`).
+2. 🧠 **Preview the screen** — run `npm run demo` and open `http://127.0.0.1:3143/jarvis`.
 3. 🧠 **Configure** — `cp painel.config.exemplo.json painel.config.json`; remove what you don't use and set the paths.
 4. 🧠 **Set the password** — `npm run senha` (or `npm run senha -- --gerar`).
 5. ⚙️ **Start** — `npm start` (or the systemd service above).

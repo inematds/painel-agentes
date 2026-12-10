@@ -11,7 +11,6 @@ import { enviarComId, painelEmCache, tratarPainel } from './http-painel.js';
 import { mudarVagas } from './fontes/vagas.js';
 import { novoTerminal } from './fontes/assumir.js';
 import { paginaJarvis } from './tela/jarvis.js';
-import { paginaPainel } from './tela/pagina.js';
 import type { DepsPainel } from './tipos.js';
 import type { VerificadorAccess } from './auth/cf-access.js';
 import { paginaLogin } from './auth/login-pagina.js';
@@ -124,8 +123,8 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
       if (o.deps.demo) {
         // Demonstração: só quem está na própria máquina; sem login; escrita desligada.
         if (!ehLoopback(req.socket.remoteAddress)) { json(res, 403, { erro: 'modo demonstração só responde no loopback' }); return; }
-        if (p === '/' || p === '/login') { ir(res, '/painel'); return; }
-        if ((p === '/painel' || p === '/jarvis') && m === 'GET') { html(res, 200, p === '/jarvis' ? paginaJarvis(o.deps.cfg.titulo) : paginaPainel(o.deps.cfg.titulo)); return; }
+        if ((p === '/' || p === '/painel' || p === '/login') && m === 'GET') { ir(res, '/jarvis' + url.search); return; }
+        if (p === '/jarvis' && m === 'GET') { html(res, 200, paginaJarvis(o.deps.cfg.titulo)); return; }
         if (m === 'POST' || p === '/api/vagas' || p === '/logout') { json(res, 403, { erro: 'modo demonstração: nada é gravado' }); return; }
         if ((p === '/api/painel' || p.startsWith('/api/painel/')) && m === 'GET') {
           if (p === '/api/painel') { json(res, 200, { ...(await painelEmCache(o.deps)), sessao: { via: 'demo' } }); return; }
@@ -136,7 +135,7 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
       if (p === '/login') {
         const h = lerHash(arq);
         if (m === 'GET') {
-          if (await autenticado(req)) { ir(res, '/painel'); return; }
+          if (await autenticado(req)) { ir(res, '/jarvis'); return; }
           html(res, h ? 200 : 503, paginaLogin({ semSenha: !h, google: !!o.access, titulo: o.deps.cfg.titulo })); return;
         }
         if (m !== 'POST') { json(res, 405, { erro: 'método' }); return; }
@@ -152,7 +151,7 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
           html(res, 401, paginaLogin({ mensagem: 'Senha errada.', erro: true, google: !!o.access })); return;
         }
         lim.acertou(ip);
-        ir(res, '/painel', { 'Set-Cookie': cookieSessao(req, o.sessoes.criar(h.salt)) }); return;
+        ir(res, '/jarvis', { 'Set-Cookie': cookieSessao(req, o.sessoes.criar(h.salt)) }); return;
       }
       if (p === '/logout') {
         // Sair deste aparelho; com ?todos=1, sair de todos (exige sessão válida: um estranho não derruba as suas).
@@ -178,7 +177,10 @@ export function criarServidorPainel(o: OpcoesServidor): Server {
         if (ehTela) { ir(res, '/login'); return; }
         json(res, 401, { erro: 'entre no painel', login: true }); return;
       }
-      if (ehTela) { html(res, 200, p === '/jarvis' ? paginaJarvis(o.deps.cfg.titulo) : paginaPainel(o.deps.cfg.titulo)); return; }
+      if (ehTela) {
+        if (p !== '/jarvis') { ir(res, '/jarvis' + url.search); return; }
+        html(res, 200, paginaJarvis(o.deps.cfg.titulo)); return;
+      }
       if (ehEnviar) {
         if (m !== 'POST') { json(res, 405, { erro: 'use POST' }); return; }
         if (req.headers['x-painel'] !== '1' || !mesmaOrigem(req)) { json(res, 403, { erro: 'pedido sem a marca do painel (CSRF)' }); return; }
@@ -227,6 +229,6 @@ export function ligarServidorPainel(o: OpcoesServidor, porta: number, bindPedido
   if (recusado) log(`[painel] bind ${bindPedido} recusado: sem senha definida (npm run senha) — ficando em 127.0.0.1`);
   const srv = criarServidorPainel(o);
   srv.on('error', (e) => log(`[painel] não subiu na porta ${porta}: ${(e as Error).message}`));
-  srv.listen(porta, bind, () => log(`[painel] http://${bind}:${porta}/painel (${o.deps.demo ? 'MODO DEMONSTRAÇÃO, sem login' : temSenha ? 'com senha' : 'sem senha definida: rode npm run senha'}${o.access ? ', Cloudflare Access ligado' : ''}${o.deps.assumir ? ', Assumir LIGADO' : ''})`));
+  srv.listen(porta, bind, () => log(`[painel] http://${bind}:${porta}/jarvis (${o.deps.demo ? 'MODO DEMONSTRAÇÃO, sem login' : temSenha ? 'com senha' : 'sem senha definida: rode npm run senha'}${o.access ? ', Cloudflare Access ligado' : ''}${o.deps.assumir ? ', Assumir LIGADO' : ''})`));
   return srv;
 }

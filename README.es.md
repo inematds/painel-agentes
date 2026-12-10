@@ -36,7 +36,7 @@ que ya está en la máquina. Inspirado en el panel de INEMA.
 
 ## Qué aparece en la pantalla
 
-**Panel clásico (`/painel`)** — 9 cuadros:
+Jarvis es la pantalla principal. El acceso anterior `/painel` abre `/jarvis`.
 
 | Cuadro | Qué muestra | De dónde viene |
 |---|---|---|
@@ -50,7 +50,7 @@ que ya está en la máquina. Inspirado en el panel de INEMA.
 | Vagas (Tareas) | cuántas tareas pesadas pueden ejecutarse juntas por clase (gpu, render…) y quién ocupa cada lugar | archivo de tareas + comando de estado (opcionales) |
 | Terminais (Terminales) | sesiones de Claude Code activas e interrumpidas: proyecto, modelo, contexto, última actividad | `~/.claude/sessions` + `~/.claude/projects` |
 
-- **Lista (Lista) / Ícones (Íconos) / Imagens (Imágenes)**: tres formas de ver producción, publicación y terminales.
+- **Lista / Íconos / Gráficos**: tres formas de ver producción, publicación y terminales.
 - **Filas**: cada elemento tiene un único estado — `pendente`, `publicando`, `feito`, `erro`,
   `retirado` — sin importar si tu cola usa `status`, `estado`, `queued`, `done`…
   Un archivo de cola vacío o dañado se convierte en una alerta roja (es la señal de que quien consume
@@ -59,7 +59,7 @@ que ya está en la máquina. Inspirado en el panel de INEMA.
   modelo, contexto, costo), **Conteúdo (Contenido)** (la conversación, solo lectura, secretos enmascarados) y
   **Terminal (Terminal)** (pantalla en vivo y escritura: solo con Assumir activado y en sesiones abiertas en el tmux del panel).
 - **Organizar (Organizar)**: cambia los cuadros de lugar (toca uno y luego el otro, o arrástralos).
-  La disposición queda guardada en el navegador (`painel.layout`).
+  La disposición queda guardada en el navegador (`jarvis.quadros`).
 - **Conversar (Conversar)** (panel lateral, desactivado de forma predeterminada): habla con un bot tuyo por HTTP o
   con una sesión abierta en el tmux del panel, y abre un **Novo terminal (Nuevo terminal)**.
 - **Voz**: con la voz activada, el navegador solo dice las alertas que aparezcan después.
@@ -84,7 +84,7 @@ cd painel-agentes
 npm ci && npm run build
 cp painel.config.exemplo.json painel.config.json   # edite los caminos (o borre lo que no usa)
 npm run senha                                       # define la contraseña (solo el hash queda en disco)
-npm start                                           # http://127.0.0.1:3143/painel
+npm start                                           # http://127.0.0.1:3143/jarvis
 ```
 
 Requisitos: Node 20+ (probado en 22), Linux (los datos de la máquina vienen de `/proc`).
@@ -115,6 +115,8 @@ no ejecuta ningún comando, no accede a la red. **Sin inicio de sesión**, por e
 `127.0.0.1` (se rechaza el bind desde fuera) y toda escritura devuelve 403. Sirve para capturas,
 grabaciones de video y para conocer la pantalla antes de configurar.
 
+Ejecuta `npm run demo:uma` para una cuenta o `npm run demo` para varias.
+
 ## Configuración (`painel.config.json`)
 
 Todas las claves son opcionales. Sin la clave, el cuadro muestra **«no configurado»** — nunca un error.
@@ -136,6 +138,8 @@ Otra ruta: `PAINEL_CONFIG=/caminho/config.json`.
 | `publicacao.historico` | JSONL de envíos `{data, canal, titulo, url, video_id}` | — |
 | `publicacao.filas` | lista de `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = quién consume la cola, solo para lectura humana) | `[]` |
 | `creditos.limites_claude` | JSON que tu statusline guarda con `rate_limits` | — |
+| `creditos.contas_claude` | cada perfil puede usar su propio archivo de cuotas; `padrao` marca la cuenta principal | — |
+| `quadros` | archivo JSON opcional con resúmenes de integraciones | — |
 | `creditos.sessoes_codex` | carpeta de sesiones de Codex (lectura única, usada cuando no hay cuentas; `null` apaga Codex) | `~/.codex/sessions` |
 | `creditos.codex_homes` | una carpeta por cuenta de Codex, cada una con `sessions/` (una tarjeta por cuenta) | toda `~/.codex` y `~/.codex-<nombre>` con `auth.json` |
 | `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
@@ -154,6 +158,10 @@ Otra ruta: `PAINEL_CONFIG=/caminho/config.json`.
 | `pendencias` | Markdown cuyos `- **título**` y `### título` (antes de `## Resolvidas`) se convierten en elementos | — |
 
 El ejemplo completo está en [`painel.config.exemplo.json`](painel.config.exemplo.json).
+
+La clave anterior `creditos.limites_claude` funciona para una cuenta. Para varias, usa `creditos.contas_claude` con `nome` (etiqueta), `limites` (ruta al JSON de la barra de estado) y `padrao: true` en la principal.
+
+Las integraciones opcionales leen un archivo local en `quadros`. Cada cuadro incluye `resumo` y `linhas` con `rotulo` y `valor`. Consulta las claves disponibles en el [README en portugués](README.md).
 
 ## Seguridad
 
@@ -184,7 +192,7 @@ El ejemplo completo está en [`painel.config.exemplo.json`](painel.config.exempl
 Leyenda: 🧠 tú · ⚙️ script/servicio · 🤖 agente
 
 1. 🧠 **Instalar** — `npm ci && npm run build`.
-2. 🧠 **Conocer la pantalla** — `npm run demo` y abrir `http://127.0.0.1:3143/painel` (y `/jarvis`).
+2. 🧠 **Conocer la pantalla** — `npm run demo` y abrir `http://127.0.0.1:3143/jarvis`.
 3. 🧠 **Configurar** — `cp painel.config.exemplo.json painel.config.json`; borrar lo que no se usa e indicar las rutas.
 4. 🧠 **Definir la contraseña** — `npm run senha` (o `npm run senha -- --gerar`).
 5. ⚙️ **Iniciar** — `npm start` (o el servicio de systemd anterior).

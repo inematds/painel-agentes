@@ -1,7 +1,7 @@
 {
   "name": "painel-agentes",
-  "version": "1.1.1",
-  "description": "Painel de monitoramento para quem roda agentes de IA numa máquina: máquina, bots, produção, filas, créditos, sites, vagas e sessões do Claude Code — com visual clássico e Jarvis.",
+  "version": "2.0.0",
+  "description": "Painel Jarvis para monitorar agentes, contas, filas e a máquina.",
   "type": "module",
   "main": "dist/index.js",
   "license": "MIT",
@@ -11,7 +11,8 @@
     "test": "vitest run",
     "start": "node dist/index.js",
     "demo": "PAINEL_DEMO=1 node dist/index.js",
-    "senha": "node dist/cli/senha.js"
+    "senha": "node dist/cli/senha.js",
+    "demo:uma": "PAINEL_DEMO=uma node dist/index.js"
   },
   "optionalDependencies": {
     "better-sqlite3": "^12.11.1"

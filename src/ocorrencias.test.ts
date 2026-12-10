@@ -129,3 +129,24 @@ describe('contas do Codex (uma por pasta ~/.codex*)', () => {
     expect(avaliarAlertas(g, AGORA).map((a) => a.chave)).toEqual(['limite-codex:padrão:5']);
   });
 });
+
+it('lê várias contas do Claude e mantém compatibilidade com o arquivo único', async () => {
+  const d = depsTeste({ creditos: { codex_homes: [] } }, { agora: () => AGORA });
+  const a = join(d.casa, 'a.json');
+  const b = join(d.casa, 'b.json');
+  writeFileSync(a, JSON.stringify({ five_hour: { utilization: 34 } }));
+  writeFileSync(b, JSON.stringify({ seven_day: { utilization: 61 } }));
+  const creditos = { codex_homes: [], limites_claude: a };
+  d.cfg = normalizarConfig({ creditos }, d.casa);
+  expect((await coletarCreditos(d)).dados.contas).toMatchObject([
+    { servico: 'Claude', conta: 'padrão', padrao: true, limites: [{ pct: 34 }] },
+  ]);
+  d.cfg = normalizarConfig({ creditos: { ...creditos, contas_claude: [
+    { nome: 'Pessoal', limites: a, padrao: true },
+    { nome: 'Trabalho', limites: b },
+  ] } }, d.casa);
+  expect((await coletarCreditos(d)).dados.contas).toMatchObject([
+    { conta: 'Pessoal', padrao: true, limites: [{ pct: 34 }] },
+    { conta: 'Trabalho', padrao: false, limites: [{ pct: 61 }] },
+  ]);
+});

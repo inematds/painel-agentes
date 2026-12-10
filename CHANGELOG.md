@@ -1,5 +1,12 @@
 # Changelog — painel-agentes
 
+## 2.0.0 — 09/12/2026
+
+- Jarvis com Lista, Ícones e Gráficos é a tela principal. A raiz e os favoritos em `/painel` levam a `/jarvis`.
+- Créditos de uma ou várias contas de Claude e Codex, com horário de renovação, destaque da conta padrão e leitura antiga sinalizada.
+- Pendências e agendamentos aparecem com as fontes existentes. Quadros opcionais de relatórios, zelador, vigias, EngineBridge e motores aceitam resumos locais.
+- Organizar, Conversar e ajuste de vagas disponíveis no Jarvis. Novas capturas da demonstração de uma conta e da demonstração com várias contas.
+
 ## 1.1.1 — 01/12/2026
 
 - Contas do Codex: `sessoes_codex` explícito (como no exemplo) não desliga mais a descoberta; a pasta dele entra junto com as achadas. `codex_homes` saiu do exemplo (fica no README).

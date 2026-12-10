@@ -27,7 +27,8 @@ export interface ConfigPainel {
   producao: { rodadas: string | null; esperas: string | null; timers: boolean; timers_ignorar: string | null };
   publicacao: { historico: string | null; filas: FilaCfg[] };
   /** `codex_homes`: uma pasta por conta do Codex (cada uma com `sessions/`). */
-  creditos: { limites_claude: string | null; sessoes_codex: string | null; codex_homes: string[]; avisos: string | null };
+  quadros?: string | null;
+  creditos: { limites_claude: string | null; contas_claude: { nome: string; limites: string; padrao: boolean }[]; sessoes_codex: string | null; codex_homes: string[]; avisos: string | null };
   sites: string[];
   vagas: { arquivo: string | null; status_comando: string[] | null; mudar_comando: string | null; internas: Record<string, Record<string, number>> };
   terminais: { sessoes_claude: string | null; projetos_claude: string | null; retratos: string | null; comando: string | null; unidades: Record<string, string> };
@@ -105,8 +106,16 @@ export function normalizarConfig(bruto: unknown, home = homedir()): ConfigPainel
     bots,
     producao: { rodadas: x(prod.rodadas), esperas: x(prod.esperas), timers: prod.timers === true, timers_ignorar: typeof prod.timers_ignorar === 'string' && prod.timers_ignorar ? prod.timers_ignorar : null },
     publicacao: { historico: x(pub.historico), filas },
+    quadros: x(b.quadros),
     creditos: {
       limites_claude: x(cred.limites_claude),
+      contas_claude: (Array.isArray(cred.contas_claude) ? cred.contas_claude : []).flatMap((entrada: unknown) => {
+        const conta = obj(entrada);
+        const limites = x(conta.limites);
+        return typeof conta.nome === 'string' && conta.nome.trim() && limites
+          ? [{ nome: conta.nome.trim(), limites, padrao: conta.padrao === true }]
+          : [];
+      }),
       sessoes_codex: def(cred.sessoes_codex, '~/.codex/sessions'),
       codex_homes: contasCodex(cred, home),
       avisos: def(cred.avisos, '~/.config/painel-agentes/avisos.json'),

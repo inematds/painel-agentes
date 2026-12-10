@@ -4,6 +4,7 @@
 // fim de arquivos e comandos curtos com cache.
 import { avaliarAlertas, type GruposColetados } from './alertas.js';
 import { coletarBots } from './fontes/bots.js';
+import { lerQuadros, type Quadros } from './fontes/quadros.js';
 import { coletarCreditos } from './fontes/creditos.js';
 import { coletarMaquina } from './fontes/maquina.js';
 import { coletarProducao } from './fontes/producao.js';
@@ -56,6 +57,7 @@ export interface TelaCfg { titulo: string; nome_falado: string; demo: boolean; c
 export interface Painel {
   versao: string; gerado_em: number; ms: number;
   tela: TelaCfg;
+  quadros?: Quadros;
   grupos: GruposColetados & { vagas: Grupo<DadosVagas>; esperando: Grupo<{ itens: ItemEsperando[] }> };
   alertas: AlertaPainel[];
 }
@@ -79,12 +81,25 @@ export async function montarPainel(d: DepsPainel): Promise<Painel> {
     grupo(d, () => coletarTerminais(d)),
   ]);
   const g: GruposColetados = { maquina, bots, producao, publicacao, creditos, sites, terminais };
+  const pend = coletarPendencias(d);
   const esperando = await grupo(d, () => {
-    const pend = coletarPendencias(d);
     return { dados: { itens: montarEsperando(g, pend) }, ausentes: pend === null ? ['arquivo de pendências'] : [] };
   });
   const alertas = avaliarAlertas(g, d.agora(), { memoriaGb: d.cfg.maquina.memoria_min_gb, discoPct: d.cfg.maquina.disco_max_pct });
   // Início de cada ocorrência: Feito some da tela até o mesmo problema voltar. O modo demonstração não passa por aqui.
   try { carimbarOcorrencias(join(d.cfg.pasta_dados, 'ocorrencias.json'), { ...g, vagas, esperando }, alertas, esperando.dados?.itens ?? [], d.agora()); } catch { /* nunca derruba o painel */ }
-  return { versao: d.versao, gerado_em: d.agora(), ms: Date.now() - t0, tela: telaCfg(d), grupos: { ...g, vagas, esperando }, alertas };
+  const quadros = lerQuadros(d.cfg.quadros ?? null);
+  if (d.cfg.pendencias && pend) quadros.pendencias ??= {
+    resumo: `${pend.length} pendências abertas`,
+    linhas: pend.slice(0, 50).map(({ titulo }) => ({ rotulo: titulo, valor: 'Aberta' })),
+  };
+  const timers = producao.dados?.timers ?? [];
+  if (timers.length) quadros.agendados ??= {
+    resumo: `${timers.length} timers acompanhados`,
+    linhas: timers.slice(0, 50).map((timer) => ({
+      rotulo: timer.unidade,
+      valor: timer.proxima ? new Date(timer.proxima * 1000).toLocaleString('pt-BR') : 'Sem próxima execução',
+    })),
+  };
+  return { quadros, versao: d.versao, gerado_em: d.agora(), ms: Date.now() - t0, tela: telaCfg(d), grupos: { ...g, vagas, esperando }, alertas };
 }

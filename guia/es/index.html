@@ -169,7 +169,7 @@
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Banner: terminales, bots, colas, créditos, organizar y conversar" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>👀 Todo de un vistazo</h3><p>Nueve cuadros: lo que te espera, máquina, bots, producción, publicación, créditos, sitios, vacantes y terminales. Cada uno indica en una frase si todo está bien.</p></div>
-    <div class="card"><h3>🧩 Organiza a tu manera</h3><p>El botón <b>Organizar (Organizar)</b> cambia los cuadros de lugar (tocando o arrastrando). Tres formas de ver: Lista (Lista), Íconos (Íconos) e Imagens (Imágenes), y una versión Jarvis con voz.</p></div>
+    <div class="card"><h3>🧩 Organiza a tu manera</h3><p>El botón <b>Organizar (Organizar)</b> cambia los cuadros de lugar (seleccionando dos cuadros). Jarvis tiene tres vistas: Lista, Iconos y Gráficos.</p></div>
     <div class="card"><h3>💬 Conversa con ellos</h3><p>Abre una sesión y lee la conversación, mira la pantalla en vivo y, si lo activas, escribe en ella. El panel <b>Conversar (Conversar)</b> se comunica con uno de tus bots o con un terminal.</p></div>
   </div>
 </div></section>
@@ -177,20 +177,18 @@
 <section id="telas"><div class="wrap">
   <span class="chip">Las pantallas</span>
   <h2>Así se ve en la práctica</h2>
-  <p class="sub">Todas las imágenes de abajo son del <b>modo de demostración</b>: datos inventados, no pertenecen a nadie. Es exactamente lo que ves al ejecutar <code>npm run demo</code>. La interfaz del panel y las imágenes están en portugués; aquí verás los nombres de los botones tal como aparecen en pantalla.</p>
+  <p class="sub">Todas las capturas se generaron en modo demostración con datos ficticios. Usa <code>npm run demo</code> para varias cuentas o <code>npm run demo:uma</code> para una.</p>
   <div class="shots">
-    <figure class="wide"><a href="../assets/print-lista.jpg" target="_blank" rel="noopener"><img src="../assets/print-lista.jpg" alt="Panel clásico en modo Lista con los nueve cuadros" loading="lazy"></a><figcaption><b>Panel clásico — Lista</b>Arriba, la franja de alertas (errores en rojo, avisos con !). Abajo, los cuadros. En <i>Terminais (Terminales)</i>, 👤 es una sesión que abriste tú y 🤖 es una sesión que abrió un bot.</figcaption></figure>
-    <figure><a href="../assets/print-imagens.jpg" target="_blank" rel="noopener"><img src="../assets/print-imagens.jpg" alt="Panel en modo Imagens (Imágenes)" loading="lazy"></a><figcaption><b>Modo Imagens (Imágenes)</b>Producción, publicación y terminales se convierten en tarjetas con imágenes. Ideal para tenerlo en un televisor en una esquina de la sala.</figcaption></figure>
-    <figure><a href="../assets/print-publicacao.jpg" target="_blank" rel="noopener"><img src="../assets/print-publicacao.jpg" alt="Detalle de Publicação (Publicación) con las colas elemento por elemento" loading="lazy"></a><figcaption><b>Publicação (Publicación): las colas elemento por elemento</b>Cada elemento tiene un solo estado, sin importar el formato de tu cola.</figcaption></figure>
-    <figure><a href="../assets/print-sessao-dados.jpg" target="_blank" rel="noopener"><img src="../assets/print-sessao-dados.jpg" alt="Sesión de Claude Code abierta en la pestaña Dados (Datos)" loading="lazy"></a><figcaption><b>Sesión — pestaña Dados (Datos)</b>Quién la abrió, cómo ingresó, modelo, cuánto contexto ya usó, costo equivalente y la última solicitud.</figcaption></figure>
-    <figure><a href="../assets/print-sessao-conteudo.jpg" target="_blank" rel="noopener"><img src="../assets/print-sessao-conteudo.jpg" alt="Sesión en la pestaña Conteúdo (Contenido) con la conversación" loading="lazy"></a><figcaption><b>Sesión — pestaña Conteúdo (Contenido)</b>La conversación, solo lectura, se actualiza cada 5 s. Las claves y contraseñas que aparezcan se ocultan.</figcaption></figure>
-    <figure><a href="../assets/print-sessao-terminal.jpg" target="_blank" rel="noopener"><img src="../assets/print-sessao-terminal.jpg" alt="Sesión en la pestaña Terminal con la pantalla en vivo" loading="lazy"></a><figcaption><b>Sesión — pestaña Terminal</b>La pantalla en vivo. Para escribir en ella (Assumir (Tomar el control)), necesitas <code>PAINEL_ASSUMIR=1</code> y que la sesión esté abierta en tmux del panel.</figcaption></figure>
-    <figure><a href="../assets/print-organizar.jpg" target="_blank" rel="noopener"><img src="../assets/print-organizar.jpg" alt="Modo Organizar activado con los cuadros delimitados por líneas punteadas" loading="lazy"></a><figcaption><b>Organizar (Organizar)</b>Los cuadros quedan delimitados por líneas punteadas: toca uno y luego el lugar al que lo quieres mover, o arrástralo. Haz clic en <b>Pronto (Listo)</b>. El cambio se guarda en este dispositivo.</figcaption></figure>
-    <figure><a href="../assets/print-conversar.jpg" target="_blank" rel="noopener"><img src="../assets/print-conversar.jpg" alt="Panel Conversar abierto junto al panel" loading="lazy"></a><figcaption><b>Panel Conversar (Conversar)</b>Elige un bot o un terminal y escribe. Tiene los botones Esc, Ctrl+C, flechas y Enter, además de <b>+ Novo terminal (+ Nuevo terminal)</b>.</figcaption></figure>
-    <figure class="wide"><a href="../assets/print-jarvis.jpg" target="_blank" rel="noopener"><img src="../assets/print-jarvis.jpg" alt="Versão Jarvis (Versión Jarvis) del panel, con estilo HUD" loading="lazy"></a><figcaption><b>Versão Jarvis (Versión Jarvis) (<code>/jarvis</code>)</b>Los mismos datos con un aspecto HUD (panel al estilo de una película de ciencia ficción): núcleo animado, una frase por sistema, "Bom dia" (Buenos días) hablado y atajos de teclado (1 Bom dia · 2 Status · 3 O que espera · 4 Modo foco · 5 Trocar visão). En "Esperando você" cada ítem tiene <b>Visto</b> (queda atenuado y deja de contar), <b>Depois</b> (después: desaparece por 3 h) y <b>Feito</b> (hecho: solo vuelve si el problema aparece de nuevo).</figcaption></figure>
+    <figure class="wide"><a href="../assets/jarvis-lista.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-lista.jpg" alt="Lista y Esperando por ti" loading="lazy"></a><figcaption><b>Lista y Esperando por ti</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-icones.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-icones.jpg" alt="Iconos con varias cuentas" loading="lazy"></a><figcaption><b>Iconos con varias cuentas</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-uma-conta.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-uma-conta.jpg" alt="Iconos con una cuenta" loading="lazy"></a><figcaption><b>Iconos con una cuenta</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-graficos.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-graficos.jpg" alt="Gráficos de cuotas y actividad" loading="lazy"></a><figcaption><b>Gráficos de cuotas y actividad</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-filas.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-filas.jpg" alt="Publicación y colas" loading="lazy"></a><figcaption><b>Publicación y colas</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-integracoes.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-integracoes.jpg" alt="Integraciones opcionales" loading="lazy"></a><figcaption><b>Integraciones opcionales</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-terminais.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-terminais.jpg" alt="Detalle de una sesión" loading="lazy"></a><figcaption><b>Detalle de una sesión</b></figcaption></figure>
   </div>
   <div class="phone">
-    <figure><img src="../assets/print-celular.jpg" alt="Panel con el ancho de un celular" loading="lazy"></figure>
+    <figure><img src="../assets/jarvis-celular.jpg" alt="Panel con el ancho de un celular" loading="lazy"></figure>
     <div>
       <h3 style="font-size:1.15rem;margin-bottom:.4em">También en el celular</h3>
       <p class="mut">Los cuadros se apilan y los botones pasan a la siguiente línea. Para verlo fuera de casa, usa una red local o una VPN (una red privada entre tus dispositivos), con contraseña (consulta <a href="#seguranca">Seguridad</a>).</p>
@@ -214,7 +212,7 @@
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><h3>De dónde vienen los datos</h3><ul><li>Sesiones: <code>~/.claude/sessions</code> y <code>~/.claude/projects</code></li><li>Máquina: <code>/proc</code>, disco, <code>journalctl</code></li><li>Bots: <code>systemctl --user</code> y bases SQLite (bases de datos en un archivo), solo lectura</li></ul></div>
     <div class="card"><h3>Qué indicas en la configuración</h3><ul><li>Archivos de colas (JSON o TXT)</li><li>Historial de envíos y ejecuciones (JSONL: archivo de registro con un evento por línea)</li><li>Sitios que hay que revisar, vacantes, avisos con fecha límite</li></ul></div>
-    <div class="card"><h3>Dos formas, los mismos datos</h3><ul><li><code>/painel</code>: clásico, con Lista (Lista), Ícones (Íconos) e Imagens (Imágenes)</li><li><code>/jarvis</code>: HUD con voz y atajos</li><li>Con la voz activada, solo anuncia las alertas nuevas</li></ul></div>
+    <div class="card"><h3>Una pantalla Jarvis</h3><p>Lista, Iconos y Gráficos. El acceso anterior <code>/painel</code> abre <code>/jarvis</code>.</p></div>
   </div>
 </div></section>
 
@@ -245,9 +243,9 @@
 
   <div class="step"><div class="b">2</div><div>
     <h3>Conoce la pantalla en modo de demostración</h3>
-    <p>Datos inventados en los nueve cuadros, sin iniciar sesión ni leer nada tuyo. Abre <code>http://127.0.0.1:3143/painel</code> y después <code>/jarvis</code>.</p>
+    <p>Abre <code>http://127.0.0.1:3143/jarvis</code>.</p>
 <pre><span class="k">npm run demo</span>   <span class="c"># igual que PAINEL_DEMO=1 node dist/index.js</span></pre>
-    <p>Prueba los botones: Lista (Lista), Ícones (Íconos), Imagens (Imágenes), <b>Organizar (Organizar)</b> (cambia dos cuadros de lugar), <b>Conversar (Conversar)</b> y haz clic en una sesión en <i>Terminais (Terminales)</i>. Deténlo con <code>Ctrl+C</code>.</p>
+    <p>Prueba Lista, Iconos, Gráficos y Organizar. Abre una sesión para ver los detalles.</p>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
@@ -268,7 +266,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Inicia el panel</h3>
-    <p>Abre en <code>http://127.0.0.1:3143/painel</code>, solo en esta computadora.</p>
+    <p>Abre <code>http://127.0.0.1:3143/jarvis</code>.</p>
 <pre><span class="k">npm start</span></pre>
     <p>Para mantenerlo funcionando siempre, crea un servicio de systemd para el usuario:</p>
 <pre><span class="c"># ~/.config/systemd/user/painel-agentes.service</span>

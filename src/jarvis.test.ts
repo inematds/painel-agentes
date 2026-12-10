@@ -1,6 +1,8 @@
 // Versão JARVIS do painel: JS do cliente válido, sem interpolação perdida, e a rota /jarvis.
 import { describe, expect, it } from 'vitest';
 
+import { painelDemo } from './demo.js';
+import { normalizarConfig } from './config.js';
 import { JARVIS_JS, paginaJarvis } from './tela/jarvis.js';
 import { paginaPainel, PAINEL_JS } from './tela/pagina.js';
 import { abrirDemo } from './teste-ajuda.test-util.js';
@@ -14,12 +16,11 @@ describe('tela JARVIS', () => {
     }
   });
 
-  it('a página lê /api/painel, volta ao clássico e só escreve pelo Assumir (com X-Painel)', () => {
+  it('a página lê /api/painel, abre direto no Jarvis e protege o Assumir (com X-Painel)', () => {
     const h = paginaJarvis();
     expect(h).toContain("fetch('/api/painel'");
-    expect(h).toContain('href="/painel"');
-    expect(JARVIS_JS).not.toContain('/api/vagas');
-    expect(JARVIS_JS.match(/method:'POST'/g)?.length).toBe(1);
+    expect(h).not.toContain('href="/painel"');
+    expect(JARVIS_JS).toContain("chatPost('/api/vagas'");
     expect(JARVIS_JS).toMatch(/fetch\('\/api\/painel\/terminal\/enviar',\{method:'POST'[^}]*'X-Painel':'1'/);
   });
 
@@ -43,10 +44,23 @@ describe('tela JARVIS', () => {
 
   it('GET /jarvis responde a tela (modo demonstração)', async () => {
     const { base, fechar } = await abrirDemo();
+    const legado = await fetch(`${base}/painel?modo=icones`, { redirect: 'manual' });
     const r = await fetch(`${base}/jarvis`);
     const t = await r.text();
     await fechar();
+    expect(legado.status).toBe(303);
+    expect(legado.headers.get('location')).toBe('/jarvis?modo=icones');
     expect(r.status).toBe(200);
     expect(t).toContain('JARVIS · DE AGENTES');
+  });
+
+  it('demonstra uma conta ou várias sem misturar seus dados', () => {
+    const cfg = normalizarConfig({ creditos: { codex_homes: [] } });
+    const uma = painelDemo(1_800_000_000, 't', cfg, true);
+    const varias = painelDemo(1_800_000_000, 't', cfg);
+    expect(uma.grupos.creditos.dados?.contas.map((k) => k.servico)).toEqual(['Claude']);
+    expect(varias.grupos.creditos.dados?.contas.map((k) => k.servico)).toEqual(['Claude', 'Codex', 'Codex']);
+    expect(uma.quadros?.enginebridge?.linhas).toHaveLength(1);
+    expect(varias.quadros?.enginebridge?.linhas).toHaveLength(2);
   });
 });

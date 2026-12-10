@@ -62,7 +62,7 @@ export function sessoesDemo(agora: number) {
 }
 
 /** O painel inteiro, inventado. */
-export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Painel {
+export function painelDemo(agora: number, versao: string, cfg: ConfigPainel, umaConta = false): Painel {
   const ok = <T>(dados: T): Grupo<T> => ({ ok: true, gerado_em: agora, dados });
   const hoje = inicioDoDia(agora);
   const cedo = Math.max(hoje + 60, agora - 8 * H);
@@ -126,12 +126,13 @@ export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Pa
   ];
   const semana = { 'canal-principal': 9, 'canal-cortes': 6 };
 
-  const creditos = {
+  const creditos: NonNullable<GruposColetados['creditos']['dados']> = {
     claude: { limites: [{ nome: '5 horas', pct: 37, reset_em: agora + 2 * H }, { nome: 'Semana (todos)', pct: 64, reset_em: agora + 3 * 86400 }, { nome: 'Semana · Opus', pct: 83, reset_em: agora + 3 * 86400 }], idade_s: 120 },
     codex: { pct: 22, reset_em: agora + 4 * 86400, janela_h: 168, janelas: [{ pct: 22, reset_em: agora + 4 * 86400, janela_h: 168 }], plano: 'pro', idade_s: 900 },
     // Uma conta por pasta ~/.codex*: uma em uso (semana + 5 h) e uma com login, mas parada.
     contas: [
-      { servico: 'Codex' as const, conta: 'padrão', limites: [{ nome: 'Semana', pct: 22, reset_em: agora + 4 * 86400, dias: 4, janela_h: 168 }, { nome: 'Janela de 5 h', pct: 41, reset_em: agora + 2 * H, dias: 0, janela_h: 5 }], idade_s: 900, plano: 'plus' },
+      { servico: 'Claude' as const, conta: 'pessoal', padrao: true, limites: [{ nome: 'Semana (todos)', pct: 64, reset_em: agora + 3 * 86400, dias: 3 }, { nome: '5 horas', pct: 37, reset_em: agora + 2 * H }], idade_s: 120, plano: null },
+      { servico: 'Codex' as const, conta: 'padrão', padrao: true, limites: [{ nome: 'Semana', pct: 22, reset_em: agora + 4 * 86400, dias: 4, janela_h: 168 }, { nome: 'Janela de 5 h', pct: 41, reset_em: agora + 2 * H, dias: 0, janela_h: 5 }], idade_s: 900, plano: 'plus' },
       { servico: 'Codex' as const, conta: 'trabalho', limites: [], idade_s: 9 * 86400, plano: null, parada: true },
     ],
     avisos: [
@@ -139,6 +140,11 @@ export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Pa
       { titulo: 'Trocar a senha do roteador', ate: null, nivel: 'info' as const, vencido: false, dias: null },
     ],
   };
+
+  if (umaConta) {
+    creditos.contas.splice(1);
+    creditos.codex = null;
+  }
 
   const sites = {
     desligado: false, checando: false, checado_em: agora - 90,
@@ -177,6 +183,15 @@ export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Pa
   const itens = montarEsperando(g, pend);
   return {
     versao, gerado_em: agora, ms: 3, tela: { titulo: cfg.titulo, nome_falado: cfg.nome_falado, demo: true, chat: { bot: false, bot_nome: cfg.chat.bot_nome, novo_terminal: false, raiz: '~/projetos' } },
+    quadros: {
+      relatorios: { resumo: '2 de 3 chegaram hoje', linhas: [{ rotulo: 'Resumo da operação', valor: 'Recebido às 08:00' }, { rotulo: 'Revisão da fila', valor: 'Aguardando' }] },
+      zelador: { resumo: '1 proposta para revisar', linhas: [{ rotulo: 'Ajustar o horário do backup', valor: 'Aguardando decisão' }] },
+      vigias: { resumo: '2 vigias ativos', linhas: [{ rotulo: 'Vigia de publicações', valor: 'Ativo · a cada 10 min' }, { rotulo: 'Vigia de backups', valor: 'Ativo · diário' }] },
+      enginebridge: { resumo: 'Motores e execuções das últimas 24 h', linhas: [{ rotulo: 'Claude · pessoal', valor: '12 execuções' }, ...(umaConta ? [] : [{ rotulo: 'Codex · trabalho', valor: '8 execuções' }])] },
+      motores: { resumo: '1 etapa em acompanhamento', linhas: [{ rotulo: 'Revisar material', valor: 'Modelo alterado · 3 de 10 execuções limpas' }] },
+      agendados: { resumo: '2 trabalhos agendados', linhas: [{ rotulo: 'Backup', valor: 'Hoje às 22:00' }, { rotulo: 'Verificar fila', valor: 'A cada 10 min' }] },
+      pendencias: { resumo: '3 pendências abertas', linhas: pend.map(({ titulo }) => ({ rotulo: titulo, valor: 'Aberta' })) },
+    },
     grupos: { ...g, vagas: ok(vagas), esperando: ok({ itens }) },
     alertas: avaliarAlertas(g, agora, { memoriaGb: cfg.maquina.memoria_min_gb, discoPct: cfg.maquina.disco_max_pct }),
   };

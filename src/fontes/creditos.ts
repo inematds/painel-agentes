@@ -18,8 +18,8 @@ export function diasAte(resetEm: number | null, agora: number): number | null {
 /** Sem uso há mais que isso (ou sem leitura de cota) = conta "parada": aparece, mas sem números. */
 export const CONTA_PARADA_S = 7 * 86400;
 
-/** Uma conta do Codex (uma pasta ~/.codex*). `janela_h` vai junto para a chave do alerta. */
-export interface ContaCota { servico: 'Codex'; conta: string; limites: (Limite & { janela_h: number | null })[]; idade_s: number | null; plano: string | null; parada?: boolean }
+/** Uma conta local. `janela_h` vai junto para a chave do alerta. */
+export interface ContaCota { servico: 'Claude' | 'Codex'; conta: string; limites: (Limite & { janela_h?: number | null })[]; idade_s: number | null; plano: string | null; parada?: boolean; padrao?: boolean }
 
 /** ".codex" → "padrão"; ".codex-trabalho" → "trabalho"; outra pasta → o nome dela. */
 export function rotuloPastaCodex(pasta: string): string {
@@ -141,6 +141,20 @@ export async function coletarCreditos(d: DepsPainel): Promise<Coleta<{ claude: {
   const raiz = c.sessoes_codex;
   const codex = raiz ? await d.cache.obter('cred:codex', 60_000, () => lerCodex(raiz, agora)) : null;
   const contas = await lerContasCodex(d, c.codex_homes, agora);
+  const padraoCodex = contas.find((conta) => conta.conta === 'padrão') ?? (contas.length === 1 ? contas[0] : undefined);
+  if (padraoCodex) padraoCodex.padrao = true;
+  if (codex && !contas.length) {
+    contas.push({ servico: 'Codex', conta: 'padrão', limites: limitesCodex(codex.janelas, agora), idade_s: codex.idade_s, plano: codex.plano, padrao: true });
+  }
+  const fontesClaude = c.contas_claude.length ? c.contas_claude : c.limites_claude ? [{ nome: 'padrão', limites: c.limites_claude, padrao: true }] : [];
+  for (const fonte of fontesClaude) {
+    const cotas = fonte.limites === c.limites_claude ? limites : lerLimitesClaude(lerJson(fonte.limites));
+    const idadeClaude = fonte.limites === c.limites_claude ? idade : idadeArquivo(fonte.limites, agora);
+    contas.push({ servico: 'Claude', conta: fonte.nome, limites: cotas.map((l) => {
+      if (l.reset_em !== null && l.reset_em <= agora) return { ...l, pct: 0, reset_em: null };
+      return { ...l, dias: l.nome === '5 horas' ? null : diasAte(l.reset_em, agora) };
+    }), idade_s: idadeClaude, plano: null, parada: !cotas.length || (idadeClaude !== null && idadeClaude > CONTA_PARADA_S), padrao: fonte.padrao || fontesClaude.length === 1 });
+  }
   let avisos: AvisoManual[] = [];
   if (c.avisos) {
     const avj = lerJson(c.avisos);

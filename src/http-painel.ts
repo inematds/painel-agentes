@@ -27,7 +27,7 @@ function json(res: ServerResponse, status: number, body: unknown): void {
 
 /** Painel inteiro com cache de 5 s (várias telas abertas dividem a mesma coleta). */
 export function painelEmCache(d: DepsPainel): Promise<Painel> {
-  return d.cache.obter('painel', 5000, async () => (d.demo ? painelDemo(d.agora(), d.versao, d.cfg) : montarPainel(d)));
+  return d.cache.obter('painel', 5000, async () => (d.demo ? painelDemo(d.agora(), d.versao, d.cfg, d.demoUmaConta) : montarPainel(d)));
 }
 
 const semTmux = (d: DepsPainel) => `esta sessão não está no tmux do painel (abra com: tmux -L ${d.cfg.assumir.tmux_servidor} new -s nome claude)`;

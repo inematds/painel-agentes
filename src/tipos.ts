@@ -6,6 +6,7 @@ import { Cache, executar, type Executor } from './util.js';
 
 export interface DepsPainel {
   versao: string;
+  demoUmaConta?: boolean;
   cfg: ConfigPainel;
   exec: Executor;
   /** Epoch em segundos. */

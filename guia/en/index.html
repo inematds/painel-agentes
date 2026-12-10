@@ -169,7 +169,7 @@
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Banner: terminals, bots, queues, credits, organise and chat" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>👀 See everything at a glance</h3><p>Nine panels: what is waiting for you, machine, bots, production, publishing, credits, sites, vacancies and terminals. Each one tells you in a sentence whether everything is OK.</p></div>
-    <div class="card"><h3>🧩 Organise it your way</h3><p>The <b>Organizar (Arrange)</b> button moves panels around (by tapping or dragging). Three ways to view — Lista (List), Ícones (Icons) and Imagens (Images) — plus a Jarvis version with voice.</p></div>
+    <div class="card"><h3>🧩 Organise it your way</h3><p>The <b>Organizar (Arrange)</b> button moves panels around (by selecting two panels). Three views are available in Jarvis: List, Icons, and Charts.</p></div>
     <div class="card"><h3>💬 Talk to them</h3><p>Open a session and read the conversation, view the screen live and, if you enable it, type in it. The <b>Conversar (Chat)</b> drawer lets you talk to one of your bots or to a terminal.</p></div>
   </div>
 </div></section>
@@ -177,20 +177,18 @@
 <section id="telas"><div class="wrap">
   <span class="chip">Screens</span>
   <h2>What it looks like in practice</h2>
-  <p class="sub">All the images below are from <b>demo mode</b>: made-up data, no one’s real data. This is exactly what you see when you run <code>npm run demo</code>. The dashboard interface and images are in Portuguese; button names appear here as they do on screen.</p>
+  <p class="sub">All screenshots come from demo mode and use fictional data. Run <code>npm run demo</code> for multiple accounts or <code>npm run demo:uma</code> for one.</p>
   <div class="shots">
-    <figure class="wide"><a href="../assets/print-lista.jpg" target="_blank" rel="noopener"><img src="../assets/print-lista.jpg" alt="Classic dashboard in Lista (List) mode with all nine panels" loading="lazy"></a><figcaption><b>Classic dashboard — Lista (List)</b>At the top is the alert bar (errors in red, warnings with !). The panels are below. In <i>Terminais (Terminals)</i>, 👤 means a session you opened and 🤖 means one opened by a bot.</figcaption></figure>
-    <figure><a href="../assets/print-imagens.jpg" target="_blank" rel="noopener"><img src="../assets/print-imagens.jpg" alt="Dashboard in Imagens (Images) mode" loading="lazy"></a><figcaption><b>Imagens (Images) mode</b>Production, publishing and terminals become image cards. Good for a TV in the corner of a room.</figcaption></figure>
-    <figure><a href="../assets/print-publicacao.jpg" target="_blank" rel="noopener"><img src="../assets/print-publicacao.jpg" alt="Publicação (Publishing) details with queues shown item by item" loading="lazy"></a><figcaption><b>Publicação (Publishing): queues item by item</b>Each item has just one status, whatever the format of your queue.</figcaption></figure>
-    <figure><a href="../assets/print-sessao-dados.jpg" target="_blank" rel="noopener"><img src="../assets/print-sessao-dados.jpg" alt="Claude Code session open on the Dados (Data) tab" loading="lazy"></a><figcaption><b>Session — Dados (Data) tab</b>Who opened it, how it started, model, how much of the context it has used, equivalent cost and the last request.</figcaption></figure>
-    <figure><a href="../assets/print-sessao-conteudo.jpg" target="_blank" rel="noopener"><img src="../assets/print-sessao-conteudo.jpg" alt="Session on the Conteúdo (Content) tab showing the conversation" loading="lazy"></a><figcaption><b>Session — Conteúdo (Content) tab</b>The conversation, read-only, refreshed every 5 seconds. Any keys and passwords that appear are masked.</figcaption></figure>
-    <figure><a href="../assets/print-sessao-terminal.jpg" target="_blank" rel="noopener"><img src="../assets/print-sessao-terminal.jpg" alt="Session on the Terminal tab with the live screen" loading="lazy"></a><figcaption><b>Session — Terminal tab</b>The live screen. You can type in it (Assumir (Take control)) only with <code>PAINEL_ASSUMIR=1</code> and in sessions opened in the dashboard’s tmux.</figcaption></figure>
-    <figure><a href="../assets/print-organizar.jpg" target="_blank" rel="noopener"><img src="../assets/print-organizar.jpg" alt="Organizar (Arrange) mode enabled, with dashed panels" loading="lazy"></a><figcaption><b>Organizar (Arrange)</b>The panels have dashed borders: tap one, then tap where you want it to go, or drag it. Click <b>Pronto (Done)</b>. The layout is saved on this device.</figcaption></figure>
-    <figure><a href="../assets/print-conversar.jpg" target="_blank" rel="noopener"><img src="../assets/print-conversar.jpg" alt="Conversar (Chat) drawer open beside the dashboard" loading="lazy"></a><figcaption><b>Conversar (Chat) drawer</b>Choose a bot or terminal and type. You have Esc, Ctrl+C, arrow and Enter buttons, plus <b>+ Novo terminal (+ New terminal)</b>.</figcaption></figure>
-    <figure class="wide"><a href="../assets/print-jarvis.jpg" target="_blank" rel="noopener"><img src="../assets/print-jarvis.jpg" alt="Jarvis version of the dashboard, in HUD style" loading="lazy"></a><figcaption><b>Versão Jarvis (Jarvis version) (<code>/jarvis</code>)</b>The same data in a HUD style (a dashboard like one from a science fiction film): animated core, one sentence per system, "Bom dia" (Good morning) spoken aloud and keyboard shortcuts (1 Bom dia · 2 Status · 3 What’s waiting · 4 Focus mode · 5 Change view). In "Esperando você" each item has <b>Visto</b> (seen: dimmed, stops counting), <b>Depois</b> (later: hidden for 3 h) and <b>Feito</b> (done: only comes back if the problem shows up again).</figcaption></figure>
+    <figure class="wide"><a href="../assets/jarvis-lista.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-lista.jpg" alt="List and Waiting for you" loading="lazy"></a><figcaption><b>List and Waiting for you</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-icones.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-icones.jpg" alt="Icons with multiple accounts" loading="lazy"></a><figcaption><b>Icons with multiple accounts</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-uma-conta.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-uma-conta.jpg" alt="Icons with one account" loading="lazy"></a><figcaption><b>Icons with one account</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-graficos.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-graficos.jpg" alt="Quota and activity charts" loading="lazy"></a><figcaption><b>Quota and activity charts</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-filas.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-filas.jpg" alt="Publishing and queues" loading="lazy"></a><figcaption><b>Publishing and queues</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-integracoes.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-integracoes.jpg" alt="Optional integrations" loading="lazy"></a><figcaption><b>Optional integrations</b></figcaption></figure>
+    <figure><a href="../assets/jarvis-terminais.jpg" target="_blank" rel="noopener"><img src="../assets/jarvis-terminais.jpg" alt="Session details" loading="lazy"></a><figcaption><b>Session details</b></figcaption></figure>
   </div>
   <div class="phone">
-    <figure><img src="../assets/print-celular.jpg" alt="Dashboard at mobile phone width" loading="lazy"></figure>
+    <figure><img src="../assets/jarvis-celular.jpg" alt="Dashboard at mobile phone width" loading="lazy"></figure>
     <div>
       <h3 style="font-size:1.15rem;margin-bottom:.4em">Works on your phone too</h3>
       <p class="mut">The panels stack and the buttons wrap onto new lines. To access it away from home, use a local network or VPN (a private network between your devices), with a password (see <a href="#seguranca">Security</a>).</p>
@@ -214,7 +212,7 @@
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><h3>Where the data comes from</h3><ul><li>Sessions: <code>~/.claude/sessions</code> and <code>~/.claude/projects</code></li><li>Machine: <code>/proc</code>, disk, <code>journalctl</code></li><li>Bots: <code>systemctl --user</code> and SQLite databases (data stored in a file), read-only</li></ul></div>
     <div class="card"><h3>What you set in the config</h3><ul><li>Queue files (JSON or TXT)</li><li>Send and run history (JSONL: a log file with one event per line)</li><li>Sites to check, vacancies and deadline reminders</li></ul></div>
-    <div class="card"><h3>Two views, same data</h3><ul><li><code>/painel</code>: classic, with Lista (List), Ícones (Icons) and Imagens (Images)</li><li><code>/jarvis</code>: HUD with voice and shortcuts</li><li>When voice is on, it speaks only new alerts</li></ul></div>
+    <div class="card"><h3>One Jarvis screen</h3><p>List, Icons, and Charts. The old <code>/painel</code> shortcut opens <code>/jarvis</code>.</p></div>
   </div>
 </div></section>
 
@@ -245,9 +243,9 @@
 
   <div class="step"><div class="b">2</div><div>
     <h3>Take a look in demo mode</h3>
-    <p>Made-up data in all nine panels, no login and no access to your data. Open <code>http://127.0.0.1:3143/painel</code> and then <code>/jarvis</code>.</p>
+    <p>Open <code>http://127.0.0.1:3143/jarvis</code>.</p>
 <pre><span class="k">npm run demo</span>   <span class="c"># same as PAINEL_DEMO=1 node dist/index.js</span></pre>
-    <p>Try the buttons: Lista (List), Ícones (Icons), Imagens (Images), <b>Organizar (Arrange)</b> (move two panels around), <b>Conversar (Chat)</b> and click a session in <i>Terminais (Terminals)</i>. Stop with <code>Ctrl+C</code>.</p>
+    <p>Try List, Icons, Charts, and Arrange. Open a session to see the details.</p>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
@@ -268,7 +266,7 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Start the dashboard</h3>
-    <p>Open <code>http://127.0.0.1:3143/painel</code> — only on this computer.</p>
+    <p>Open <code>http://127.0.0.1:3143/jarvis</code>.</p>
 <pre><span class="k">npm start</span></pre>
     <p>To keep it running, create a user systemd service:</p>
 <pre><span class="c"># ~/.config/systemd/user/painel-agentes.service</span>

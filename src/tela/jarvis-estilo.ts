@@ -133,4 +133,15 @@ header,footer,.contas{transition:opacity .8s}
   footer{position:sticky;bottom:0;z-index:5;margin:0 -16px -14px;padding:10px 16px 12px;background:var(--bg);box-shadow:0 -18px 18px var(--bg)}
   .resposta{min-height:0;max-height:6.2em;overflow-y:auto;font-size:14px}.barra button{flex:1 1 40%;padding:9px 8px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.ponto.erro,.ponto.rodando,.resposta .cursor{animation:none}}
+
+[hidden]{display:none!important}
+.ordem{display:flex;align-items:center;gap:.5rem;margin-bottom:.65rem;color:var(--mut);font-size:.85rem}
+.ordem select,.chat select,.chat textarea{background:var(--bg);color:var(--gelo);border:1px solid var(--linha);border-radius:6px;padding:.35rem}
+.chat{position:fixed;inset:12px 12px 12px auto;width:min(560px,calc(100vw - 24px));z-index:80;display:flex;flex-direction:column;gap:.5rem;padding:.8rem;background:var(--bg);border:1px solid var(--linha);border-radius:12px}
+.chatcab,.chatin,.chatteclas{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.chatcab select,.chatin textarea{flex:1;min-width:0}
+.chatmsgs{flex:1;overflow:auto;padding:.5rem;border:1px solid var(--linha)}
+.chat .btn{background:var(--painel);color:var(--gelo);border:1px solid var(--linha);border-radius:6px;padding:.4rem .6rem;cursor:pointer}
+.chattela{white-space:pre-wrap;overflow-wrap:anywhere}
+.cb{border-bottom:1px solid var(--linha);padding:.35rem}
 `;
