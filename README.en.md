@@ -77,6 +77,35 @@ In the Jarvis **Esperando você** list each item has three buttons (stored only 
   records when each problem started (`ocorrencias.json` in the data folder); if it disappears
   for 15 min and returns, it counts as a new problem and the old mark no longer applies.
 
+## How much it costs
+
+The guide and the dashboard are free, and looking at the screen does not use any AI. You need a computer or VPS running Linux and, to follow agents, the AI subscription you already use. AI is only used if you send a message to an agent or bot. Check the price on the official site.
+
+- **🧠 AI:** The dashboard does not call AI on its own. If you turn on Take control and write to an agent, the reply uses your plan's limit, just like in the terminal.
+- **⚙️ Software, no AI:** The screen, the alerts, the queues, the reading of sessions and limits, and the site checks all run on your machine, without using any AI.
+- **🔌 External service:** No paid API is required. Talking to a bot of yours is optional and comes turned off: if the bot uses a paid service, it may charge per use.
+
+## What’s in the kit
+
+This kit helps you keep track, on one screen, of what your AI agents are doing and quickly see what failed or is waiting for you. Here’s what you get:
+
+**What the dashboard does**
+
+- **[Jarvis screen](src/tela/jarvis.ts)**: shows your systems as a list, icons or charts, lets you move the panels around and reads new alerts aloud through the browser.
+- **[Waiting for you](src/alertas.ts)**: gathers failures, notices with deadlines and pending items into one list; you mark each item as Seen, Later or Done.
+- **[Claude Code sessions](src/fontes/sessoes.ts)**: lists open and interrupted sessions, tells you whether you or an agent opened them and shows the conversation.
+- **[Bots, runs and queues](src/fontes)**: shows what the bots are running, what failed, the scheduled tasks and each item in the publishing queues.
+- **[Subscription limits](src/fontes/creditos.ts)**: shows how much each Claude and Codex account has used and when it renews, based on local files.
+- **[Machine, slots and sites](src/fontes)**: shows memory, disk and load, how many heavy jobs fit at the same time and whether each site responded.
+- **[Talk and take over](src/fontes/assumir.ts)**: sends messages to one of your bots or to a terminal opened from the dashboard; it comes turned off, and you decide whether to turn it on.
+
+**What comes with it**
+
+- **[Demo mode](src/demo.ts)**: opens the dashboard with made-up data, with no password and without reading any of your data, so you can get to know the screen before setting it up.
+- **[Sample configuration](painel.config.exemplo.json)**: gives you a ready-made template to copy, change the paths and delete the panels you don't use.
+- **[Password and login](src/auth)**: creates the dashboard password, stores only a scrambled version of it and locks you out for 15 minutes after 5 wrong attempts.
+- **[Automated tests](src/painel.test.ts)**: check login, queues, alerts, sessions, demo mode and screens, useful for anyone who wants to change the code.
+
 ## Installation
 
 ```bash

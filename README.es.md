@@ -187,6 +187,35 @@ Las integraciones opcionales leen un archivo local en `quadros`. Cada cuadro inc
   (`PAINEL_CF_ACCESS_AUD`, `PAINEL_CF_ACCESS_TEAM`, `PAINEL_EMAILS`) si publicas el
   panel mediante un túnel.
 
+## Cuánto cuesta
+
+La guía y el panel son gratuitos, y mirar la pantalla no gasta IA. Necesitas una computadora o VPS con Linux y, para seguir a tus agentes, la suscripción de IA que ya usas. Solo hay gasto de IA si le envías un mensaje a un agente o bot. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** El panel no llama a la IA por su cuenta. Si activas Assumir (Tomar el control) y le escribes a un agente, la respuesta gasta el límite de tu plan, igual que en la terminal.
+- **⚙️ Programa, sin IA:** La pantalla, las alertas, las colas, la lectura de las sesiones y de los límites y la verificación de los sitios se ejecutan en tu máquina, sin gastar IA.
+- **🔌 Servicio externo:** Ninguna API de pago es obligatoria. La conversación con un bot tuyo es opcional y viene desactivada: si el bot usa un servicio de pago, puede cobrar por uso.
+
+## Qué incluye el kit
+
+Este kit te ayuda a seguir en una sola pantalla lo que hacen tus agentes de IA y ver enseguida qué falló o qué espera por ti. Para eso, recibes lo siguiente:
+
+**Qué hace el panel**
+
+- **[Pantalla Jarvis](src/tela/jarvis.ts)**: muestra los sistemas en lista, íconos o gráficos, te deja cambiar los cuadros de lugar y lee en voz alta las alertas nuevas desde el navegador.
+- **[Esperando por ti](src/alertas.ts)**: reúne fallas, avisos con plazo y pendientes en una lista; tú marcas cada elemento como Visto, Después o Hecho.
+- **[Sesiones de Claude Code](src/fontes/sessoes.ts)**: lista las sesiones abiertas y las interrumpidas, indica si las abriste tú o un agente y muestra la conversación.
+- **[Bots, ejecuciones y colas](src/fontes)**: muestra lo que están ejecutando los bots, lo que falló, las tareas programadas y cada elemento de las colas de publicación.
+- **[Límites de la suscripción](src/fontes/creditos.ts)**: muestra cuánto ha usado cada cuenta de Claude y de Codex y cuándo se renueva, a partir de archivos locales.
+- **[Máquina, cupos y sitios](src/fontes)**: muestra memoria, disco y carga, cuántos trabajos pesados caben a la vez y si cada sitio respondió.
+- **[Conversar y tomar el control](src/fontes/assumir.ts)**: envía mensajes a un bot tuyo o a una terminal abierta desde el panel; viene desactivado, y tú decides si lo activas.
+
+**Qué viene incluido**
+
+- **[Modo de demostración](src/demo.ts)**: abre el panel con datos inventados, sin contraseña y sin leer nada tuyo, para que conozcas la pantalla antes de configurar.
+- **[Configuración de ejemplo](painel.config.exemplo.json)**: trae una plantilla lista para que la copies, cambies las rutas y borres los cuadros que no usas.
+- **[Contraseña e inicio de sesión](src/auth)**: crea la contraseña del panel, guarda solo una versión cifrada de ella y bloquea por 15 minutos después de 5 intentos fallidos.
+- **[Pruebas automáticas](src/painel.test.ts)**: verifica inicio de sesión, colas, alertas, sesiones, modo de demostración y pantallas, útil para quien quiere modificar el código.
+
 ## El proceso, de principio a fin
 
 Leyenda: 🧠 tú · ⚙️ script/servicio · 🤖 agente

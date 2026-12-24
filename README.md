@@ -196,6 +196,35 @@ Configure apenas os resumos que você quer exibir para quem usa seu painel.
   (`PAINEL_CF_ACCESS_AUD`, `PAINEL_CF_ACCESS_TEAM`, `PAINEL_EMAILS`) se você publicar o
   painel por um túnel.
 
+## Quanto custa
+
+O guia e o painel são gratuitos, e olhar a tela não gasta IA. Você precisa de um computador ou VPS com Linux e, para acompanhar agentes, da assinatura de IA que já usa. Só há gasto de IA se você mandar mensagem a um agente ou bot. Confira o preço no site oficial.
+
+- **🧠 IA:** O painel não chama IA sozinho. Se você ligar o Assumir e escrever para um agente, a resposta gasta o limite do seu plano, como no terminal.
+- **⚙️ Programa, sem IA:** A tela, os alertas, as filas, a leitura das sessões e dos limites e a checagem dos sites rodam na sua máquina, sem gastar IA.
+- **🔌 Serviço externo:** Nenhuma API paga é obrigatória. A conversa com um bot seu é opcional e vem desligada: se o bot usar um serviço pago, ele pode cobrar por uso.
+
+## O que vem no kit
+
+Este kit serve para acompanhar numa tela só o que seus agentes de IA estão fazendo e ver logo o que falhou ou espera por você. Para isso, você recebe:
+
+**O que o painel faz**
+
+- **[Tela Jarvis](src/tela/jarvis.ts)**: mostra os sistemas em lista, ícones ou gráficos, deixa trocar os quadros de lugar e fala os alertas novos pelo navegador.
+- **[Esperando você](src/alertas.ts)**: junta falhas, avisos com prazo e pendências numa lista; você marca cada item como Visto, Depois ou Feito.
+- **[Sessões do Claude Code](src/fontes/sessoes.ts)**: lista as sessões abertas e as interrompidas, indica se foi você ou um agente que abriu e mostra a conversa.
+- **[Bots, rodadas e filas](src/fontes)**: mostra o que os robôs estão rodando, o que falhou, as tarefas agendadas e cada item das filas de publicação.
+- **[Limites da assinatura](src/fontes/creditos.ts)**: mostra quanto cada conta do Claude e do Codex já usou e quando renova, a partir de arquivos locais.
+- **[Máquina, vagas e sites](src/fontes)**: mostra memória, disco e carga, quantos trabalhos pesados cabem juntos e se cada site respondeu.
+- **[Conversar e assumir](src/fontes/assumir.ts)**: envia mensagens a um bot seu ou a um terminal aberto pelo painel; vem desligado, e você decide se liga.
+
+**O que vem junto**
+
+- **[Modo demonstração](src/demo.ts)**: abre o painel com dados inventados, sem senha e sem ler nada seu, para você conhecer a tela antes de configurar.
+- **[Configuração de exemplo](painel.config.exemplo.json)**: traz um modelo pronto para você copiar, trocar os caminhos e apagar os quadros que não usa.
+- **[Senha e login](src/auth)**: cria a senha do painel, guarda só uma versão embaralhada dela e bloqueia por 15 minutos após 5 erros.
+- **[Testes automáticos](src/painel.test.ts)**: confere login, filas, alertas, sessões, modo demonstração e telas, útil para quem quer mudar o código.
+
 ## O processo, do início ao fim
 
 Legenda: 🧠 você · ⚙️ script/serviço · 🤖 agente
